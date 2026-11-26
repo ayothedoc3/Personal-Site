@@ -1,5 +1,5 @@
 // Single source of truth for the AIOS paid offer. Every page that mentions
-// prices, the guarantee or the founding-clinic offer reads from here.
+// prices, the guarantee or the reactivation offer reads from here.
 
 export type Plan = {
   id: "engine" | "pro"
@@ -49,9 +49,18 @@ export const PLANS: Plan[] = [
   },
 ]
 
-// Founding-clinic offer: setup is waived on one plan for the first few clinics,
-// in exchange for a case study.
-export const FOUNDING: { spots: number; planId: Plan["id"] } = { spots: 3, planId: "engine" }
+// Front-end offer: a one-off campaign to a clinic's old inquiries, billed per
+// booked consultation. This is what a new clinic buys first.
+export const REACTIVATION = {
+  name: "14-Day Reactivation Campaign",
+  days: 14,
+  perBooking: 75,
+  short: "No bookings, no bill.",
+  body: "You pay only for consultations booked through the campaign's booking link during the 14 days and the 7 days after. If it books none, you owe nothing.",
+}
+
+// Lead Engine setup is waived for clinics that have run a reactivation campaign.
+export const SETUP_WAIVER = "waived after a reactivation campaign"
 
 export const GUARANTEE = {
   title: "The 60-Second Guarantee",

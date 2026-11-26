@@ -8,7 +8,7 @@ import Link from "next/link"
 import { trackEvent } from "@/lib/analytics"
 import { testimonials } from "@/data/testimonials"
 import { faqPageJsonLd, type FaqEntry } from "@/lib/structured-data"
-import { FOUNDING, GUARANTEE, PLANS, usd } from "@/lib/aios-offer"
+import { GUARANTEE, PLANS, REACTIVATION, SETUP_WAIVER, usd } from "@/lib/aios-offer"
 
 const HOME_FAQS: FaqEntry[] = [
   {
@@ -34,11 +34,11 @@ const HOME_FAQS: FaqEntry[] = [
   {
     question: "How fast can it be live?",
     answer:
-      "Email replies go live within 7 days of kickoff. Text replies switch on once US carrier registration clears, usually 1 to 3 weeks.",
+      "A reactivation campaign starts within 7 days of kickoff and runs for 14 days. The Lead Engine goes live within 7 days of its own kickoff.",
   },
   {
     question: "What does it cost?",
-    answer: `Lead Engine is ${usd(PLANS[0].monthly)} a month, month to month. Setup is ${usd(PLANS[0].setup)}, waived for our first ${FOUNDING.spots} founding clinics. Backed by the 60-Second Guarantee.`,
+    answer: `The reactivation campaign has no setup fee and no monthly fee: ${usd(REACTIVATION.perBooking)} per booked consultation, and nothing if it books none. The Lead Engine afterwards is ${usd(PLANS[0].monthly)} a month, month to month.`,
   },
   {
     question: "Do I need to be technical?",
@@ -121,16 +121,18 @@ export default function Home() {
             </div>
 
             <h1 className="text-5xl md:text-7xl font-bold leading-tight mb-6">
-              Every patient inquiry answered
+              Old inquiries turned into
               <br />{" "}
               <span className="bg-gradient-to-r from-lime-400 via-emerald-400 to-cyan-400 bg-clip-text text-transparent">
-                in under 60 seconds.
+                booked consultations.
               </span>
             </h1>
 
             <p className="text-xl md:text-2xl text-muted-foreground mb-10 max-w-3xl mx-auto leading-relaxed">
-              A personal reply in your clinic&apos;s voice, with your booking link, day or night, while they are
-              still deciding where to book. Done for you, from <strong className="text-foreground">{usd(PLANS[0].monthly)}/month</strong>.
+              Every clinic has a list of people who asked about a treatment and never booked. We run a{" "}
+              {REACTIVATION.days}-day campaign to that list in your clinic&apos;s voice. No setup fee, no monthly fee:{" "}
+              <strong className="text-foreground">{usd(REACTIVATION.perBooking)} per booked consultation</strong>, and
+              nothing if it books none.
             </p>
 
             <div className="flex justify-center items-center mb-6">
@@ -145,7 +147,7 @@ export default function Home() {
             </div>
 
             <p className="text-sm text-muted-foreground mb-14">
-              Want to see it reply first?{" "}
+              Want to see how it replies?{" "}
               <Link
                 href="/demo"
                 onClick={() => trackEvent("cta_click", { cta: "home_hero_demo", destination: "/demo" })}
@@ -156,7 +158,7 @@ export default function Home() {
               .
             </p>
 
-            <p className="text-sm text-muted-foreground -mt-8 mb-14">{GUARANTEE.short}</p>
+            <p className="text-sm text-muted-foreground -mt-8 mb-14">{REACTIVATION.short}</p>
 
             <WorkflowArt />
 
@@ -172,45 +174,45 @@ export default function Home() {
         {/* Problem framing */}
         <section id="problem" className="py-20 px-6 lg:px-12 relative" data-animate>
           <div className={`max-w-4xl mx-auto text-center ${reveal("problem")}`}>
-            <h2 className="text-3xl md:text-5xl font-bold mb-6">A slow reply is a lost booking.</h2>
+            <h2 className="text-3xl md:text-5xl font-bold mb-6">You already paid for these leads.</h2>
             <p className="text-xl text-muted-foreground leading-relaxed mb-8">
-              Someone looking for a treatment rarely asks just one clinic. They fill in two or three forms and go
-              with whoever answers while they still care. If your front desk replies the next morning, that person
-              has often booked somewhere else.
+              Each person who filled in your form cost you ad spend or a referral. Some booked. Many got a slow reply,
+              went quiet and are still sitting in your inbox or CRM. They already know your clinic and already wanted
+              the treatment.
             </p>
             <p className="text-xl font-semibold">
-              We make sure your clinic answers first, every time, without adding work for your front desk.
+              We bring them back and put consultations on your calendar. You pay only when one books.
             </p>
           </div>
         </section>
 
-        {/* What happens when an inquiry comes in */}
+        {/* How the campaign works */}
         <section id="pillars" className="py-20 px-6 lg:px-12 relative" data-animate>
           <div className={`max-w-6xl mx-auto ${reveal("pillars")}`}>
             <div className="text-center mb-16">
-              <h2 className="text-4xl md:text-5xl font-bold mb-4">What happens when an inquiry comes in</h2>
+              <h2 className="text-4xl md:text-5xl font-bold mb-4">How the campaign works</h2>
               <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                We set it up on your existing website form or inbox, then run and monitor it for you.
+                Done for you from start to finish. Your front desk only handles the people who book.
               </p>
             </div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
               {[
                 {
-                  title: "Answered at any hour",
-                  body: "Inquiries that arrive when the front desk is closed or busy with a patient get a reply within 60 seconds.",
+                  title: "Your list",
+                  body: "You export first names and emails of people who asked in the last 12 months and never booked. No health details needed.",
                 },
                 {
-                  title: "In your clinic's voice",
-                  body: "Written from replies your team has already sent, and it answers what the person actually asked. You approve samples first.",
+                  title: "Your clinic's voice",
+                  body: "We write three short emails from replies your team has already sent. You approve every word before anything goes out.",
                 },
                 {
-                  title: "Straight to booking",
-                  body: "Every reply carries your booking link, so the next step is one tap while they are still deciding.",
+                  title: "Replies answered in 60 seconds",
+                  body: "When someone writes back, they get a personal answer and your booking link within a minute. Booking questions only, never clinical advice.",
                 },
                 {
-                  title: "Booking questions only",
-                  body: "It handles scheduling and general questions. It never gives clinical advice or asks for health details. Anything else goes to your team.",
+                  title: "You pay per booking",
+                  body: "We count consultations booked through the campaign link and share the log. That number is your invoice.",
                 },
               ].map((p) => (
                 <div
@@ -232,17 +234,27 @@ export default function Home() {
           <div className={`max-w-6xl mx-auto ${reveal("pricing")}`}>
             <div className="text-center mb-12">
               <div className="text-xs font-bold uppercase tracking-[0.2em] text-lime-400">Simple pricing</div>
-              <h2 className="text-4xl md:text-5xl font-bold mt-3 mb-4">Start with the Lead Engine</h2>
+              <h2 className="text-4xl md:text-5xl font-bold mt-3 mb-4">Start with one campaign</h2>
               <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-                One clear system, done for you and monitored by a real person. {GUARANTEE.short}
+                No setup fee and no monthly fee. {REACTIVATION.short}
               </p>
             </div>
+            <div className="mx-auto max-w-2xl rounded-2xl border border-lime-400/60 bg-lime-400/5 p-8 text-center">
+              <h3 className="text-2xl font-bold">{REACTIVATION.name}</h3>
+              <div className="mt-6 flex items-end justify-center gap-2">
+                <span className="text-4xl font-bold">{usd(REACTIVATION.perBooking)}</span>
+                <span className="pb-1 text-muted-foreground">per booked consultation</span>
+              </div>
+              <p className="mt-4 text-sm text-muted-foreground">{REACTIVATION.body}</p>
+            </div>
+
+            <h3 className="mt-16 mb-2 text-center text-2xl font-bold">Then keep new inquiries from going cold</h3>
+            <p className="mb-8 text-center text-muted-foreground">
+              After your campaign, the Lead Engine answers every new inquiry in under 60 seconds. {GUARANTEE.short}
+            </p>
             <div className="grid gap-6 md:grid-cols-2">
               {PLANS.map((plan) => (
-                <div
-                  key={plan.id}
-                  className={`rounded-2xl border p-8 ${plan.highlight ? "border-lime-400/60 bg-lime-400/5" : "border-border/50 bg-card/50"}`}
-                >
+                <div key={plan.id} className="rounded-2xl border border-border/50 bg-card/50 p-8">
                   <h3 className="text-2xl font-bold">{plan.name}</h3>
                   <p className="mt-2 text-muted-foreground">{plan.tagline}</p>
                   <div className="mt-6 flex items-end gap-2">
@@ -250,10 +262,7 @@ export default function Home() {
                     <span className="pb-1 text-muted-foreground">/month</span>
                   </div>
                   <div className="mt-1 text-sm text-muted-foreground">
-                    + {usd(plan.setup)} one-time setup
-                    {plan.id === FOUNDING.planId ? (
-                      <span className="font-semibold text-lime-400"> (waived for founding clinics)</span>
-                    ) : null}
+                    + {usd(plan.setup)} one-time setup ({SETUP_WAIVER})
                   </div>
                 </div>
               ))}
@@ -264,12 +273,9 @@ export default function Home() {
                   onClick={() => trackEvent("cta_click", { cta: "home_pricing", destination: "/offer" })}
                   className="rounded-full bg-gradient-to-r from-lime-400 to-emerald-400 px-10 py-4 text-lg font-bold text-gray-900 hover:from-lime-500 hover:to-emerald-500"
                 >
-                  See full pricing and the guarantee
+                  See full pricing
                 </Button>
               </Link>
-              <p className="text-sm text-muted-foreground">
-                First {FOUNDING.spots} founding clinics: Lead Engine setup waived. Month to month, cancel anytime.
-              </p>
             </div>
           </div>
         </section>
@@ -278,13 +284,13 @@ export default function Home() {
         <section id="how" className="py-20 px-6 lg:px-12 relative" data-animate>
           <div className={`max-w-5xl mx-auto ${reveal("how")}`}>
             <div className="text-center mb-16">
-              <h2 className="text-4xl md:text-5xl font-bold mb-4">Live in 7 days</h2>
+              <h2 className="text-4xl md:text-5xl font-bold mb-4">First bookings inside 3 weeks</h2>
             </div>
             <div className="grid md:grid-cols-3 gap-8">
               {[
-                { step: "01", title: "Fit call", time: "15 minutes", body: "We look at where your inquiries come from, what your front desk says today and where patients should book." },
-                { step: "02", title: "Build", time: "Days 1 to 6", body: "We capture your voice from real emails, connect your form or inbox and test on sample inquiries you approve." },
-                { step: "03", title: "Live", time: "Day 7", body: "Every new inquiry gets a reply in under 60 seconds. We monitor it and send you a monthly report." },
+                { step: "01", title: "Fit call", time: "15 minutes", body: "We look at how many people asked and never booked, what your front desk says today and where patients should book." },
+                { step: "02", title: "Build", time: "Days 1 to 7", body: "You export the list. We write the three emails in your clinic's voice and you approve them." },
+                { step: "03", title: "Campaign", time: "Days 8 to 21", body: "The emails go out, every reply is answered within 60 seconds and you get a log of every booking." },
               ].map((s) => (
                 <div key={s.step} className="p-8 rounded-2xl bg-gradient-to-br from-card/50 to-card/30 backdrop-blur-sm border border-border/50">
                   <div className="text-lime-400 text-sm font-bold tracking-widest mb-2">STEP {s.step}</div>
@@ -305,8 +311,8 @@ export default function Home() {
             </div>
             <div className="grid md:grid-cols-3 gap-8">
               <div className="p-8 rounded-2xl bg-gradient-to-br from-card/50 to-card/30 backdrop-blur-sm border border-border/50">
-                <h3 className="text-xl font-bold mb-3 text-lime-400">Guaranteed speed</h3>
-                <p className="text-muted-foreground leading-relaxed">{GUARANTEE.body}</p>
+                <h3 className="text-xl font-bold mb-3 text-lime-400">Nothing upfront</h3>
+                <p className="text-muted-foreground leading-relaxed">{REACTIVATION.body}</p>
               </div>
               <div className="p-8 rounded-2xl bg-gradient-to-br from-card/50 to-card/30 backdrop-blur-sm border border-border/50">
                 <h3 className="text-xl font-bold mb-3 text-lime-400">Sounds like you</h3>
@@ -384,9 +390,9 @@ export default function Home() {
         <section className="py-20 px-6 lg:px-12 relative">
           <div className="max-w-4xl mx-auto text-center">
             <div className="p-12 rounded-3xl bg-gradient-to-br from-lime-400/10 to-emerald-400/10 border border-lime-400/30 backdrop-blur-sm">
-              <h2 className="text-4xl md:text-5xl font-bold mb-6">Stop losing patients to slow replies</h2>
+              <h2 className="text-4xl md:text-5xl font-bold mb-6">Find out what your old inquiries are worth</h2>
               <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
-                Tell us where your inquiries come from. Our own contact form runs on the Lead Engine, so you can
+                Tell us roughly how many people asked in the last year and never booked. Our own contact form runs on the Lead Engine, so you can
                 time the reply yourself.
               </p>
               <div className="flex justify-center items-center">
@@ -407,7 +413,7 @@ export default function Home() {
         <footer className="py-12 px-6 lg:px-12 border-t border-border/50">
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-8">
-              <h3 className="text-2xl font-bold mb-4">60-second inquiry replies for private clinics</h3>
+              <h3 className="text-2xl font-bold mb-4">Booked consultations from the inquiries you already have</h3>
             </div>
             <div className="grid md:grid-cols-3 gap-8 text-center md:text-left">
               <div>

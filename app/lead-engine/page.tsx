@@ -56,8 +56,8 @@ export default function LeadEnginePage() {
             </p>
             <p className="text-lg md:text-xl mt-4 font-semibold">
               We build and run a Lead Engine that replies to every new lead in your voice, with your booking link.
-              From <span className="text-lime-400">{usd(PLANS[0].monthly)}/month</span>, with setup waived for founding
-              clinics.
+              From <span className="text-lime-400">{usd(PLANS[0].monthly)}/month</span>, with setup waived after a
+              reactivation campaign.
             </p>
           </section>
 

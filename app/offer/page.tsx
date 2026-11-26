@@ -3,16 +3,16 @@ import { ArrowRight, CheckCircle2, Clock, ShieldCheck, XCircle } from "lucide-re
 
 import { SiteHeader } from "@/components/site-header"
 import { TrackedLink } from "@/components/tracked-link"
-import { FOUNDING, GUARANTEE, PLANS, TERMS_SUMMARY, usd } from "@/lib/aios-offer"
+import { GUARANTEE, PLANS, REACTIVATION, SETUP_WAIVER, TERMS_SUMMARY, usd } from "@/lib/aios-offer"
 import { buildMetadata } from "@/lib/seo"
 import { faqPageJsonLd, type FaqEntry } from "@/lib/structured-data"
 
 export const metadata = buildMetadata({
   site: "aios",
   path: "/offer",
-  title: "Pricing: 60-Second Lead Engine for Private Clinics | AIOS",
+  title: "Pricing: Pay-Per-Booking Reactivation for Private Clinics | AIOS",
   description:
-    "Every patient inquiry gets a personal reply in under 60 seconds, in your clinic's voice, with your booking link. $750/month, setup waived for founding clinics.",
+    "A 14-day campaign that turns old patient inquiries into booked consultations. No setup fee, no monthly fee. $75 per booked consultation, nothing if it books none.",
 })
 
 const steps = [
@@ -35,6 +35,7 @@ const steps = [
 
 const goodFit = [
   "You run a US private-pay clinic: aesthetic, dental, physio or similar",
+  "You have a list of people who asked in the last 12 months and never booked",
   "Real inquiries already come in through a form, inbox or ads",
   "Your front desk sometimes takes hours to reply, or cannot reply after hours",
   "You want replies that sound like your clinic, not a chatbot",
@@ -83,8 +84,13 @@ const faqs: FaqEntry[] = [
       "The first reply only handles booking and general questions. It never gives clinical advice and never asks for health details. If your form collects health details, tell us on the fit call and we agree the data handling in writing before anything goes live.",
   },
   {
-    question: "What is the founding-clinic offer?",
-    answer: `The first ${FOUNDING.spots} clinics on Lead Engine pay no setup fee. In return, you agree to a short case study with your real response-time and booking numbers after 60 days.`,
+    question: "How does pay per booking work?",
+    answer: `${REACTIVATION.body} Each booking is ${usd(REACTIVATION.perBooking)}, invoiced once at the end with the full booking log. We ask to publish the campaign's numbers as a short case study.`,
+  },
+  {
+    question: "Who do you email, and from where?",
+    answer:
+      "Only people who gave your clinic their email when they asked about a treatment. Emails go out in your clinic's name with an unsubscribe link in every one, and we only need first names and email addresses, not health details.",
   },
 ]
 
@@ -104,19 +110,51 @@ export default function OfferPage() {
               Pricing
             </span>
             <h1 className="mt-6 text-4xl font-bold leading-tight md:text-6xl">
-              Every patient inquiry answered in under 60 seconds. In your clinic&apos;s voice.
+              Old inquiries turned into booked consultations. Pay only for the ones that book.
             </h1>
             <p className="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground md:text-xl">
-              The 60-Second Lead Engine replies to every new inquiry with a personal message and your booking link,
-              day or night, then tells you exactly what it sent. Done for you, monitored by a real person.
+              We run a {REACTIVATION.days}-day campaign to the people who asked about a treatment and never booked,
+              in your clinic&apos;s voice, and answer every reply within 60 seconds. Done for you, monitored by a
+              real person.
             </p>
             <div className="mt-8 inline-flex items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-400/10 px-5 py-2.5 text-sm font-semibold text-emerald-300">
               <ShieldCheck className="h-4 w-4" aria-hidden />
-              {GUARANTEE.short}
+              {REACTIVATION.short}
             </div>
           </section>
 
-          <section className="mt-16 grid gap-6 lg:grid-cols-2" aria-label="Plans">
+          <section
+            className="mx-auto mt-16 max-w-3xl rounded-3xl border border-lime-400/60 bg-gradient-to-br from-lime-400/10 to-emerald-400/5 p-8 text-center shadow-2xl shadow-lime-400/10 md:p-10"
+            aria-label="Reactivation campaign"
+          >
+            <div className="text-xs font-semibold uppercase tracking-[0.2em] text-lime-400">Start here</div>
+            <h2 className="mt-3 text-2xl font-bold md:text-3xl">{REACTIVATION.name}</h2>
+            <div className="mt-6 flex items-end justify-center gap-2">
+              <span className="text-5xl font-bold">{usd(REACTIVATION.perBooking)}</span>
+              <span className="pb-1.5 text-muted-foreground">per booked consultation</span>
+            </div>
+            <p className="mt-2 text-sm text-muted-foreground">No setup fee. No monthly fee.</p>
+            <p className="mx-auto mt-6 max-w-2xl leading-relaxed text-muted-foreground">{REACTIVATION.body}</p>
+            <TrackedLink
+              href="/contact"
+              eventParams={{ site: "aios", cta: "offer_reactivation", destination: "/contact" }}
+              className="mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-lime-400 to-emerald-400 px-8 py-4 font-bold text-gray-900 transition hover:scale-[1.02] hover:from-lime-500 hover:to-emerald-500"
+            >
+              Get started
+              <ArrowRight className="h-5 w-5" aria-hidden />
+            </TrackedLink>
+          </section>
+
+          <div className="mx-auto mt-20 max-w-3xl text-center">
+            <div className="text-xs font-semibold uppercase tracking-[0.2em] text-lime-400">After your campaign</div>
+            <h2 className="mt-3 text-3xl font-bold md:text-4xl">Keep new inquiries from going cold</h2>
+            <p className="mt-4 text-muted-foreground">
+              The 60-Second Lead Engine replies to every new inquiry with a personal message and your booking link, day
+              or night. {GUARANTEE.short}
+            </p>
+          </div>
+
+          <section className="mt-10 grid gap-6 lg:grid-cols-2" aria-label="Plans">
             {PLANS.map((plan) => (
               <div
                 key={plan.id}
@@ -140,11 +178,7 @@ export default function OfferPage() {
                 </div>
                 <div className="mt-2 text-sm text-muted-foreground">
                   + {usd(plan.setup)} one-time setup{" "}
-                  {plan.id === FOUNDING.planId ? (
-                    <span className="font-semibold text-lime-400">
-                      (waived for the first {FOUNDING.spots} founding clinics)
-                    </span>
-                  ) : null}
+                  <span className="font-semibold text-lime-400">({SETUP_WAIVER})</span>
                 </div>
 
                 <ul className="mt-8 flex-1 space-y-3">
@@ -195,22 +229,6 @@ export default function OfferPage() {
                   .
                 </p>
               </div>
-            </div>
-          </section>
-
-          <section className="mt-16 rounded-3xl border border-border/60 bg-card/50 p-8 md:p-12">
-            <div className="mx-auto max-w-4xl">
-              <div className="text-xs font-semibold uppercase tracking-[0.2em] text-lime-400">
-                Founding-clinic offer
-              </div>
-              <h2 className="mt-3 text-2xl font-bold md:text-3xl">
-                No setup fee for the first {FOUNDING.spots} clinics
-              </h2>
-              <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-                We are opening the Lead Engine to {FOUNDING.spots} US private clinics first. Founding clinics pay no
-                setup fee: just {usd(PLANS[0].monthly)} a month, cancel anytime. In return, after 60 days you share
-                your real response-time and booking numbers in a short case study. Same system, same guarantee.
-              </p>
             </div>
           </section>
 
@@ -277,9 +295,9 @@ export default function OfferPage() {
           </section>
 
           <section className="mt-20 rounded-3xl border border-lime-400/30 bg-card/50 p-10 text-center md:p-14">
-            <h2 className="text-3xl font-bold md:text-4xl">Stop losing patients to slow replies</h2>
+            <h2 className="text-3xl font-bold md:text-4xl">Find out what your old inquiries are worth</h2>
             <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
-              Tell us where your inquiries come from. Our own contact form runs on the Lead Engine, so you can time
+              Tell us roughly how many people asked in the last year and never booked. Our own contact form runs on the Lead Engine, so you can time
               the reply yourself.
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">

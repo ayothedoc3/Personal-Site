@@ -4,7 +4,7 @@ import { SiteHeader } from "@/components/site-header"
 import { ContactForm } from "@/components/contact-form"
 import { useState, useEffect } from "react"
 import { faqPageJsonLd, type FaqEntry } from "@/lib/structured-data"
-import { FOUNDING, GUARANTEE, PLANS, usd } from "@/lib/aios-offer"
+import { GUARANTEE, PLANS, REACTIVATION, usd } from "@/lib/aios-offer"
 
 const CONTACT_FAQS: FaqEntry[] = [
   {
@@ -19,7 +19,7 @@ const CONTACT_FAQS: FaqEntry[] = [
   },
   {
     question: "What does it cost?",
-    answer: `Lead Engine is ${usd(PLANS[0].monthly)}/month plus ${usd(PLANS[0].setup)} setup. Lead Engine Pro is ${usd(PLANS[1].monthly)}/month plus ${usd(PLANS[1].setup)} setup. Setup on Lead Engine is waived for our first ${FOUNDING.spots} founding clinics.`,
+    answer: `Lead Engine is ${usd(PLANS[0].monthly)}/month plus ${usd(PLANS[0].setup)} setup. Lead Engine Pro is ${usd(PLANS[1].monthly)}/month plus ${usd(PLANS[1].setup)} setup. Most clinics start with a reactivation campaign first: no setup or monthly fee, ${usd(REACTIVATION.perBooking)} per booked consultation, and Lead Engine setup is waived afterwards.`,
   },
   {
     question: "Does this replace my team?",

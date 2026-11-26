@@ -9,9 +9,9 @@ export async function generateMetadata() {
     return buildMetadata({
       site: "aios",
       path: "/",
-      title: "60-Second Patient Inquiry Replies for Private Clinics | AIOS",
+      title: "Turn Old Patient Inquiries into Booked Consultations | AIOS",
       description:
-        "Every new patient inquiry gets a personal reply in under 60 seconds, in your clinic's voice, with your booking link. Done for you, from $750/month.",
+        "A 14-day reactivation campaign to the people who asked and never booked, in your clinic's voice. No setup fee, no monthly fee. You pay only per booked consultation.",
     })
   }
   return buildMetadata({

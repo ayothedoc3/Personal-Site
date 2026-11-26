@@ -44,6 +44,14 @@ export default function RefundPage() {
               <li>Claim within 45 days of go-live by emailing us. We share the delivery log for every lead.</li>
             </ul>
 
+            <h2>Reactivation campaigns</h2>
+            <p>
+              A reactivation campaign has no setup fee and no monthly fee. You pay a fixed fee for each consultation
+              booked through the campaign&apos;s booking link during the 14-day campaign and the 7 days after it. We
+              invoice once at the end and share the booking log. If the campaign books no consultations, you owe
+              nothing.
+            </p>
+
             <h2>Monthly plans</h2>
             <p>
               Monthly fees are billed in advance in US dollars. Plans run month to month with no minimum
@@ -54,8 +62,8 @@ export default function RefundPage() {
 
             <h2>Setup fees</h2>
             <p>
-              The setup fee covers building and testing your Lead Engine. It is waived for founding clinics as
-              described on the pricing page. Where a setup fee is paid, it is refundable in full only if we cancel
+              The setup fee covers building and testing your Lead Engine. It is waived for clinics that have run a
+              reactivation campaign with us. Where a setup fee is paid, it is refundable in full only if we cancel
               before your engine goes live. Third-party fees paid on your
               behalf, such as US carrier registration for text messaging, are not refundable.
             </p>
