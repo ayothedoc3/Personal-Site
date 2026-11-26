@@ -10,7 +10,7 @@ export const metadata = buildMetadata({
   robots: { index: true, follow: true },
 })
 
-const UPDATED = "October 22, 2026"
+const UPDATED = "November 26, 2026"
 
 export default function RefundPage() {
   return (
@@ -25,7 +25,7 @@ export default function RefundPage() {
             <h2>The 60-Second Guarantee</h2>
             <p>
               During the first 30 days after your Lead Engine goes live, every eligible lead gets its first reply
-              within 60 seconds of reaching the engine. If any eligible lead does not, we refund your full setup fee.
+              within 60 seconds of reaching the engine. If any eligible lead does not, we refund your first month&apos;s fee.
               Your system keeps running while we fix the cause.
             </p>
             <ul>
@@ -46,16 +46,17 @@ export default function RefundPage() {
 
             <h2>Monthly plans</h2>
             <p>
-              Monthly fees are billed in advance in US dollars. Plans have a 3-month minimum term, then continue month
-              to month. After the minimum term, cancel with 30 days&apos; written notice. The current month is not
-              refunded once it has started. When you cancel, we hand over your prompts, reply templates and an export
+              Monthly fees are billed in advance in US dollars. Plans run month to month with no minimum
+              term. Cancel anytime by email and service runs to the end of the month already paid. The current month
+              is not refunded once it has started, except under the 60-Second Guarantee above. When you cancel, we hand over your prompts, reply templates and an export
               of your lead data.
             </p>
 
             <h2>Setup fees</h2>
             <p>
-              The setup fee covers building and testing your Lead Engine. It is refundable only under the 60-Second
-              Guarantee above, or in full if we cancel before your engine goes live. Third-party fees paid on your
+              The setup fee covers building and testing your Lead Engine. It is waived for founding clinics as
+              described on the pricing page. Where a setup fee is paid, it is refundable in full only if we cancel
+              before your engine goes live. Third-party fees paid on your
               behalf, such as US carrier registration for text messaging, are not refundable.
             </p>
 

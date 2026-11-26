@@ -4,7 +4,7 @@ import { SiteHeader } from "@/components/site-header"
 import { ContactForm } from "@/components/contact-form"
 import { useState, useEffect } from "react"
 import { faqPageJsonLd, type FaqEntry } from "@/lib/structured-data"
-import { GUARANTEE, PLANS, usd } from "@/lib/aios-offer"
+import { FOUNDING, GUARANTEE, PLANS, usd } from "@/lib/aios-offer"
 
 const CONTACT_FAQS: FaqEntry[] = [
   {
@@ -19,7 +19,7 @@ const CONTACT_FAQS: FaqEntry[] = [
   },
   {
     question: "What does it cost?",
-    answer: `Lead Engine is ${usd(PLANS[0].monthly)}/month plus ${usd(PLANS[0].setup)} setup. Lead Engine Pro is ${usd(PLANS[1].monthly)}/month plus ${usd(PLANS[1].setup)} setup. Founding clients pay half the setup fee.`,
+    answer: `Lead Engine is ${usd(PLANS[0].monthly)}/month plus ${usd(PLANS[0].setup)} setup. Lead Engine Pro is ${usd(PLANS[1].monthly)}/month plus ${usd(PLANS[1].setup)} setup. Setup on Lead Engine is waived for our first ${FOUNDING.spots} founding clinics.`,
   },
   {
     question: "Does this replace my team?",
@@ -207,7 +207,7 @@ export default function Contact() {
                     {[
                       GUARANTEE.short,
                       "You approve sample replies before anything goes live",
-                      "3-month minimum, then month to month",
+                      "Month to month, cancel anytime",
                       "Your prompts, templates and lead data stay yours",
                     ].map((item, index) => (
                       <li

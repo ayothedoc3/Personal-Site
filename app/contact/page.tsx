@@ -10,7 +10,7 @@ export async function generateMetadata() {
       site: "aios",
       path: "/contact",
       title: "Get Started with the 60-Second Lead Engine | AIOS",
-      description: "Tell us where your leads come from. Every new lead answered in under 60 seconds, in your voice, or your setup fee back.",
+      description: "Tell us where your leads come from. Every new lead answered in under 60 seconds, in your voice, or your first month free.",
     })
   }
   return buildMetadata({

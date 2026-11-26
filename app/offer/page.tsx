@@ -3,45 +3,46 @@ import { ArrowRight, CheckCircle2, Clock, ShieldCheck, XCircle } from "lucide-re
 
 import { SiteHeader } from "@/components/site-header"
 import { TrackedLink } from "@/components/tracked-link"
-import { FOUNDING_SPOTS, GUARANTEE, PLANS, TERMS_SUMMARY, usd } from "@/lib/aios-offer"
+import { FOUNDING, GUARANTEE, PLANS, TERMS_SUMMARY, usd } from "@/lib/aios-offer"
 import { buildMetadata } from "@/lib/seo"
 import { faqPageJsonLd, type FaqEntry } from "@/lib/structured-data"
 
 export const metadata = buildMetadata({
   site: "aios",
   path: "/offer",
-  title: "Pricing: 60-Second Lead Engine for Agencies | AIOS",
+  title: "Pricing: 60-Second Lead Engine for Private Clinics | AIOS",
   description:
-    "Every inbound lead gets a personal reply in under 60 seconds, in your voice, with your booking link. From $750/month. Backed by the 60-Second Guarantee.",
+    "Every patient inquiry gets a personal reply in under 60 seconds, in your clinic's voice, with your booking link. $750/month, setup waived for founding clinics.",
 })
 
 const steps = [
   {
     n: "01",
     title: "15-minute fit call",
-    body: "We look at where your leads come from, what you say to them today and where they should book.",
+    body: "We look at where your inquiries come from, what your front desk says today and where patients should book.",
   },
   {
     n: "02",
     title: "We build it",
-    body: "We capture your voice from real emails you have sent, connect your form or inbox and test it on sample leads you approve.",
+    body: "We capture your voice from real emails you have sent, connect your form or inbox and test it on sample inquiries you approve.",
   },
   {
     n: "03",
     title: "Live in 7 days",
-    body: "Email replies go live within 7 days of kickoff. We monitor every lead and send you a monthly response-time report.",
+    body: "Email replies go live within 7 days of kickoff. We monitor every inquiry and send you a monthly response-time report.",
   },
 ]
 
 const goodFit = [
-  "You run a US agency, consultancy or service business",
-  "Real leads already come in through a form, inbox or ads",
-  "Your team sometimes takes hours to reply, or replies after hours",
-  "You want replies that sound like you, not a chatbot",
+  "You run a US private-pay clinic: aesthetic, dental, physio or similar",
+  "Real inquiries already come in through a form, inbox or ads",
+  "Your front desk sometimes takes hours to reply, or cannot reply after hours",
+  "You want replies that sound like your clinic, not a chatbot",
 ]
 
 const notFit = [
-  "You don't get inbound leads yet (we don't do cold outreach)",
+  "You don't get inbound inquiries yet (we don't do cold outreach)",
+  "You want the reply to give clinical advice",
   "You want a website chatbot",
   "You want to text people who never opted in",
 ]
@@ -50,12 +51,12 @@ const faqs: FaqEntry[] = [
   {
     question: "Why does a 60-second reply matter?",
     answer:
-      "The lead is still on your site, still thinking about the problem and often filling in a competitor's form next. A personal reply with a booking link while they are still there is the easiest win in your funnel.",
+      "The person is still on your site, still thinking about the treatment and often filling in another clinic's form next. A personal reply with a booking link while they are still there is the easiest booking you will win.",
   },
   {
     question: "Will it sound like a bot?",
     answer:
-      "No. We build the voice from real emails you have written, and every reply references what the lead actually asked. You approve sample replies before anything goes live, and you get a copy of every reply that goes out.",
+      "No. We build the voice from real emails you have written, and every reply answers what the person actually asked. You approve sample replies before anything goes live, and you get a copy of every reply that goes out.",
   },
   {
     question: "How does the 60-Second Guarantee work?",
@@ -74,11 +75,16 @@ const faqs: FaqEntry[] = [
   {
     question: "Is there a contract?",
     answer:
-      "There's a 3-month minimum so we can tune the voice and prove the numbers, then it's month to month. Cancel with 30 days' notice and you keep your prompts, reply templates and lead data.",
+      "No. It is month to month and you can cancel anytime by email. Service runs to the end of the month you have paid for, and you keep your prompts, reply templates and inquiry data.",
   },
   {
-    question: "What is the founding-client rate?",
-    answer: `The first ${FOUNDING_SPOTS} clients pay half the setup fee. In return, you agree to a short case study with your real response-time and booking numbers after 60 days.`,
+    question: "What about patient health information?",
+    answer:
+      "The first reply only handles booking and general questions. It never gives clinical advice and never asks for health details. If your form collects health details, tell us on the fit call and we agree the data handling in writing before anything goes live.",
+  },
+  {
+    question: "What is the founding-clinic offer?",
+    answer: `The first ${FOUNDING.spots} clinics on Lead Engine pay no setup fee. In return, you agree to a short case study with your real response-time and booking numbers after 60 days.`,
   },
 ]
 
@@ -98,10 +104,10 @@ export default function OfferPage() {
               Pricing
             </span>
             <h1 className="mt-6 text-4xl font-bold leading-tight md:text-6xl">
-              Every new lead answered in under 60 seconds. In your voice.
+              Every patient inquiry answered in under 60 seconds. In your clinic&apos;s voice.
             </h1>
             <p className="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground md:text-xl">
-              The 60-Second Lead Engine replies to every inbound lead with a personal message and your booking link,
+              The 60-Second Lead Engine replies to every new inquiry with a personal message and your booking link,
               day or night, then tells you exactly what it sent. Done for you, monitored by a real person.
             </p>
             <div className="mt-8 inline-flex items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-400/10 px-5 py-2.5 text-sm font-semibold text-emerald-300">
@@ -134,9 +140,11 @@ export default function OfferPage() {
                 </div>
                 <div className="mt-2 text-sm text-muted-foreground">
                   + {usd(plan.setup)} one-time setup{" "}
-                  <span className="font-semibold text-lime-400">
-                    ({usd(plan.foundingSetup)} for founding clients)
-                  </span>
+                  {plan.id === FOUNDING.planId ? (
+                    <span className="font-semibold text-lime-400">
+                      (waived for the first {FOUNDING.spots} founding clinics)
+                    </span>
+                  ) : null}
                 </div>
 
                 <ul className="mt-8 flex-1 space-y-3">
@@ -193,15 +201,15 @@ export default function OfferPage() {
           <section className="mt-16 rounded-3xl border border-border/60 bg-card/50 p-8 md:p-12">
             <div className="mx-auto max-w-4xl">
               <div className="text-xs font-semibold uppercase tracking-[0.2em] text-lime-400">
-                Founding-client rate
+                Founding-clinic offer
               </div>
               <h2 className="mt-3 text-2xl font-bold md:text-3xl">
-                Half-price setup for the first {FOUNDING_SPOTS} clients
+                No setup fee for the first {FOUNDING.spots} clinics
               </h2>
               <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-                We are opening the Lead Engine to a small group of US agencies first. Founding clients pay 50% of the
-                setup fee. In return, after 60 days you share your real response-time and booking numbers in a short
-                case study. Same system, same guarantee.
+                We are opening the Lead Engine to {FOUNDING.spots} US private clinics first. Founding clinics pay no
+                setup fee: just {usd(PLANS[0].monthly)} a month, cancel anytime. In return, after 60 days you share
+                your real response-time and booking numbers in a short case study. Same system, same guarantee.
               </p>
             </div>
           </section>
@@ -269,10 +277,10 @@ export default function OfferPage() {
           </section>
 
           <section className="mt-20 rounded-3xl border border-lime-400/30 bg-card/50 p-10 text-center md:p-14">
-            <h2 className="text-3xl font-bold md:text-4xl">Stop losing leads to slow replies</h2>
+            <h2 className="text-3xl font-bold md:text-4xl">Stop losing patients to slow replies</h2>
             <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
-              Tell us where your leads come from. We will reply within one business day with a fit check and a start
-              date.
+              Tell us where your inquiries come from. Our own contact form runs on the Lead Engine, so you can time
+              the reply yourself.
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <TrackedLink

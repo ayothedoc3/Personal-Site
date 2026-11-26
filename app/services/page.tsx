@@ -272,7 +272,7 @@ export default function Services() {
           </h2>
           <p className="text-muted-foreground text-lg mb-8 max-w-2xl mx-auto">
             Start with the 60-Second Lead Engine: every new lead gets a personal reply in under 60 seconds, or your
-            setup fee back. Once it is running, we add the rest of your operations.
+            first month free. Once it is running, we add the rest of your operations.
           </p>
           <Link href="/contact">
             <Button className="bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 text-primary-foreground px-12 py-4 rounded-full text-lg font-semibold shadow-xl hover:shadow-2xl hover:shadow-primary/25 transition-all duration-300 hover:scale-110 group">

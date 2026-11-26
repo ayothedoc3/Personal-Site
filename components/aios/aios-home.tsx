@@ -8,23 +8,28 @@ import Link from "next/link"
 import { trackEvent } from "@/lib/analytics"
 import { testimonials } from "@/data/testimonials"
 import { faqPageJsonLd, type FaqEntry } from "@/lib/structured-data"
-import { GUARANTEE, PLANS, usd } from "@/lib/aios-offer"
+import { FOUNDING, GUARANTEE, PLANS, usd } from "@/lib/aios-offer"
 
 const HOME_FAQS: FaqEntry[] = [
   {
     question: "Does this replace my team?",
     answer:
-      "No. It removes repetitive work so your team can focus on sales, client delivery, and decisions that need people.",
+      "No. It sends the first reply and the booking link. Your front desk handles everything after that, and anything it should not answer.",
+  },
+  {
+    question: "What about patient health information?",
+    answer:
+      "The first reply only handles booking and general questions. It never gives clinical advice and never asks for health details. If your form collects health details, tell us on the fit call and we agree the data handling in writing before anything goes live.",
   },
   {
     question: "What happens if something breaks?",
     answer:
-      "If the AI is ever unavailable, a backup reply still goes out so no lead waits. We monitor every lead, get alerted on failures and fix them, all included in your monthly plan.",
+      "If the AI is ever unavailable, a backup reply still goes out so no one waits. We monitor every inquiry, get alerted on failures and fix them, all included in your monthly plan.",
   },
   {
     question: "What do I own?",
     answer:
-      "Your prompts, reply templates and lead data are yours. If you ever leave, we hand them over.",
+      "Your prompts, reply templates and inquiry data are yours. If you ever leave, we hand them over.",
   },
   {
     question: "How fast can it be live?",
@@ -33,12 +38,12 @@ const HOME_FAQS: FaqEntry[] = [
   },
   {
     question: "What does it cost?",
-    answer: `Plans start at ${usd(PLANS[0].monthly)} a month plus a one-time setup fee, backed by the 60-Second Guarantee. Founding clients pay half the setup fee.`,
+    answer: `Lead Engine is ${usd(PLANS[0].monthly)} a month, month to month. Setup is ${usd(PLANS[0].setup)}, waived for our first ${FOUNDING.spots} founding clinics. Backed by the 60-Second Guarantee.`,
   },
   {
     question: "Do I need to be technical?",
     answer:
-      "No. You bring the business context. We handle the build, connections, monitoring, and ongoing operation.",
+      "No. You tell us how your clinic books patients. We handle the build, connections, monitoring, and ongoing operation.",
   },
 ]
 
@@ -111,12 +116,12 @@ export default function Home() {
           <div className="text-center max-w-5xl mx-auto">
             <div className="inline-block bg-card/30 backdrop-blur-xl px-4 py-2 rounded-full border border-border mb-8">
               <span className="text-lime-400 text-sm font-semibold tracking-wider uppercase">
-                For agencies &amp; consultants
+                For private clinics
               </span>
             </div>
 
             <h1 className="text-5xl md:text-7xl font-bold leading-tight mb-6">
-              Every new lead answered
+              Every patient inquiry answered
               <br />{" "}
               <span className="bg-gradient-to-r from-lime-400 via-emerald-400 to-cyan-400 bg-clip-text text-transparent">
                 in under 60 seconds.
@@ -124,8 +129,8 @@ export default function Home() {
             </h1>
 
             <p className="text-xl md:text-2xl text-muted-foreground mb-10 max-w-3xl mx-auto leading-relaxed">
-              A personal reply in your voice, with your booking link, day or night. Then follow-ups until they book.
-              Done for you, from <strong className="text-foreground">{usd(PLANS[0].monthly)}/month</strong>.
+              A personal reply in your clinic&apos;s voice, with your booking link, day or night, while they are
+              still deciding where to book. Done for you, from <strong className="text-foreground">{usd(PLANS[0].monthly)}/month</strong>.
             </p>
 
             <div className="flex justify-center items-center mb-6">
@@ -140,7 +145,7 @@ export default function Home() {
             </div>
 
             <p className="text-sm text-muted-foreground mb-14">
-              Want to see it first?{" "}
+              Want to see it reply first?{" "}
               <Link
                 href="/demo"
                 onClick={() => trackEvent("cta_click", { cta: "home_hero_demo", destination: "/demo" })}
@@ -155,15 +160,11 @@ export default function Home() {
 
             <WorkflowArt />
 
-            <p className="text-muted-foreground mb-6">Plugs into the tools you already run on</p>
+            <p className="text-muted-foreground mb-6">Works with your existing website form and inbox</p>
             <div className="flex flex-wrap justify-center items-center gap-6 md:gap-8 opacity-70 text-lg font-semibold">
               <span>Gmail</span>
-              <span>Slack</span>
-              <span>HubSpot</span>
-              <span>Notion</span>
               <span>Google Workspace</span>
-              <span>Stripe</span>
-              <span>Claude</span>
+              <span>HubSpot</span>
             </div>
           </div>
         </section>
@@ -171,46 +172,45 @@ export default function Home() {
         {/* Problem framing */}
         <section id="problem" className="py-20 px-6 lg:px-12 relative" data-animate>
           <div className={`max-w-4xl mx-auto text-center ${reveal("problem")}`}>
-            <h2 className="text-3xl md:text-5xl font-bold mb-6">You don&apos;t have a tools problem.</h2>
+            <h2 className="text-3xl md:text-5xl font-bold mb-6">A slow reply is a lost booking.</h2>
             <p className="text-xl text-muted-foreground leading-relaxed mb-8">
-              You may already have an inbox, CRM, calendar and project tools. What is often missing is a reliable
-              operating layer connecting the rules, context, handoffs and monitoring around them. A one-off build
-              still leaves someone responsible for ownership, failure handling and improvement.
+              Someone looking for a treatment rarely asks just one clinic. They fill in two or three forms and go
+              with whoever answers while they still care. If your front desk replies the next morning, that person
+              has often booked somewhere else.
             </p>
             <p className="text-xl font-semibold">
-              An AI Operating System fixes that, and we build it, run it, and keep improving it for you.
+              We make sure your clinic answers first, every time, without adding work for your front desk.
             </p>
           </div>
         </section>
 
-        {/* What we run for you, the Four Cs */}
+        {/* What happens when an inquiry comes in */}
         <section id="pillars" className="py-20 px-6 lg:px-12 relative" data-animate>
           <div className={`max-w-6xl mx-auto ${reveal("pillars")}`}>
             <div className="text-center mb-16">
-              <h2 className="text-4xl md:text-5xl font-bold mb-4">What we run for you</h2>
+              <h2 className="text-4xl md:text-5xl font-bold mb-4">What happens when an inquiry comes in</h2>
               <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                Every AI Operating System we install is built on four layers. We set them up, then operate
-                them so the system keeps working while you don&apos;t.
+                We set it up on your existing website form or inbox, then run and monitor it for you.
               </p>
             </div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
               {[
                 {
-                  title: "Context",
-                  body: "Your business, your voice, your priorities, captured so the system answers like your best teammate, not a stranger.",
+                  title: "Answered at any hour",
+                  body: "Inquiries that arrive when the front desk is closed or busy with a patient get a reply within 60 seconds.",
                 },
                 {
-                  title: "Connections",
-                  body: "Wired into your inbox, CRM, calendar, docs, and billing so it works from live data, never copy-paste.",
+                  title: "In your clinic's voice",
+                  body: "Written from replies your team has already sent, and it answers what the person actually asked. You approve samples first.",
                 },
                 {
-                  title: "Capabilities",
-                  body: "Done-for-you workflows that draft, route, summarize, and report, your SOPs turned into reliable automations.",
+                  title: "Straight to booking",
+                  body: "Every reply carries your booking link, so the next step is one tap while they are still deciding.",
                 },
                 {
-                  title: "Cadence",
-                  body: "Runs on a schedule while your laptop is closed. Briefs land, follow-ups send, reports ship, unprompted.",
+                  title: "Booking questions only",
+                  body: "It handles scheduling and general questions. It never gives clinical advice or asks for health details. Anything else goes to your team.",
                 },
               ].map((p) => (
                 <div
@@ -249,7 +249,12 @@ export default function Home() {
                     <span className="text-4xl font-bold">{usd(plan.monthly)}</span>
                     <span className="pb-1 text-muted-foreground">/month</span>
                   </div>
-                  <div className="mt-1 text-sm text-muted-foreground">+ {usd(plan.setup)} one-time setup</div>
+                  <div className="mt-1 text-sm text-muted-foreground">
+                    + {usd(plan.setup)} one-time setup
+                    {plan.id === FOUNDING.planId ? (
+                      <span className="font-semibold text-lime-400"> (waived for founding clinics)</span>
+                    ) : null}
+                  </div>
                 </div>
               ))}
             </div>
@@ -262,7 +267,9 @@ export default function Home() {
                   See full pricing and the guarantee
                 </Button>
               </Link>
-              <p className="text-sm text-muted-foreground">Founding clients pay half the setup fee.</p>
+              <p className="text-sm text-muted-foreground">
+                First {FOUNDING.spots} founding clinics: Lead Engine setup waived. Month to month, cancel anytime.
+              </p>
             </div>
           </div>
         </section>
@@ -275,9 +282,9 @@ export default function Home() {
             </div>
             <div className="grid md:grid-cols-3 gap-8">
               {[
-                { step: "01", title: "Fit call", time: "15 minutes", body: "We look at where your leads come from, what you say to them today and where they should book." },
-                { step: "02", title: "Build", time: "Days 1 to 6", body: "We capture your voice from real emails, connect your form or inbox and test on sample leads you approve." },
-                { step: "03", title: "Live", time: "Day 7", body: "Every new lead gets a reply in under 60 seconds. We monitor it and send you a monthly report." },
+                { step: "01", title: "Fit call", time: "15 minutes", body: "We look at where your inquiries come from, what your front desk says today and where patients should book." },
+                { step: "02", title: "Build", time: "Days 1 to 6", body: "We capture your voice from real emails, connect your form or inbox and test on sample inquiries you approve." },
+                { step: "03", title: "Live", time: "Day 7", body: "Every new inquiry gets a reply in under 60 seconds. We monitor it and send you a monthly report." },
               ].map((s) => (
                 <div key={s.step} className="p-8 rounded-2xl bg-gradient-to-br from-card/50 to-card/30 backdrop-blur-sm border border-border/50">
                   <div className="text-lime-400 text-sm font-bold tracking-widest mb-2">STEP {s.step}</div>
@@ -294,7 +301,7 @@ export default function Home() {
         <section id="trust" className="py-20 px-6 lg:px-12 relative" data-animate>
           <div className={`max-w-6xl mx-auto ${reveal("trust")}`}>
             <div className="text-center mb-16">
-              <h2 className="text-4xl md:text-5xl font-bold mb-4">Why agencies trust it</h2>
+              <h2 className="text-4xl md:text-5xl font-bold mb-4">Why it is low risk</h2>
             </div>
             <div className="grid md:grid-cols-3 gap-8">
               <div className="p-8 rounded-2xl bg-gradient-to-br from-card/50 to-card/30 backdrop-blur-sm border border-border/50">
@@ -303,15 +310,15 @@ export default function Home() {
               </div>
               <div className="p-8 rounded-2xl bg-gradient-to-br from-card/50 to-card/30 backdrop-blur-sm border border-border/50">
                 <h3 className="text-xl font-bold mb-3 text-lime-400">Sounds like you</h3>
-                <p className="text-muted-foreground leading-relaxed">Replies are built from real emails you have written and reference what each lead actually asked. You approve samples before go-live.</p>
+                <p className="text-muted-foreground leading-relaxed">Replies are built from real emails your clinic has sent and answer what each person actually asked. You approve samples before go-live.</p>
               </div>
               <div className="p-8 rounded-2xl bg-gradient-to-br from-card/50 to-card/30 backdrop-blur-sm border border-border/50">
-                <h3 className="text-xl font-bold mb-3 text-lime-400">Boring is beautiful</h3>
-                <p className="text-muted-foreground leading-relaxed">We use the least AI necessary and the simplest reliable workflow. Fewer moving parts, fewer failures, systems you can actually trust.</p>
+                <h3 className="text-xl font-bold mb-3 text-lime-400">Run by a person</h3>
+                <p className="text-muted-foreground leading-relaxed">We monitor every reply, get alerted on failures and fix them. Your front desk gets a copy of every message that goes out.</p>
               </div>
             </div>
 
-            {/* Founder note: honest, owner-led trust signal (no fabricated proof) */}
+            {/* Founder credential: a fact, not a quote. Real client quotes go in data/testimonials.ts. */}
             <div className="mt-12 p-8 md:p-10 rounded-3xl bg-gradient-to-br from-lime-400/10 to-emerald-400/10 border border-lime-400/30">
               <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
                 <img
@@ -322,15 +329,12 @@ export default function Home() {
                   className="shrink-0 w-20 h-20 rounded-full bg-muted object-cover object-top shadow-lg"
                 />
                 <div className="text-center sm:text-left">
-                  <p className="text-lg md:text-xl leading-relaxed">
-                    &ldquo;I design and run every system myself. You work directly with the person doing the build, not an
-                    account manager who hands it to someone junior. We agree what the workflow must do and how it will
-                    be measured before the build starts.&rdquo;
+                  <h3 className="text-xl font-bold mb-2">Built and run by a doctor</h3>
+                  <p className="text-lg leading-relaxed text-muted-foreground">
+                    Ayokunle Ademola-John trained as a medical doctor (MD, 2018) and holds a Master of Public Health
+                    (2026). He designs, builds and monitors every Lead Engine himself, so the person on your fit call
+                    is the person running your system.
                   </p>
-                  <div className="mt-4 font-semibold">
-                    Ayokunle Ademola-John
-                    <span className="text-muted-foreground font-normal">, founder of Ayothedoc</span>
-                  </div>
                 </div>
               </div>
             </div>
@@ -380,10 +384,10 @@ export default function Home() {
         <section className="py-20 px-6 lg:px-12 relative">
           <div className="max-w-4xl mx-auto text-center">
             <div className="p-12 rounded-3xl bg-gradient-to-br from-lime-400/10 to-emerald-400/10 border border-lime-400/30 backdrop-blur-sm">
-              <h2 className="text-4xl md:text-5xl font-bold mb-6">Stop losing leads to slow replies</h2>
+              <h2 className="text-4xl md:text-5xl font-bold mb-6">Stop losing patients to slow replies</h2>
               <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
-                Tell us where your leads come from. We will reply within one business day with a fit check and a
-                start date.
+                Tell us where your inquiries come from. Our own contact form runs on the Lead Engine, so you can
+                time the reply yourself.
               </p>
               <div className="flex justify-center items-center">
                 <Link href="/contact">
@@ -403,7 +407,7 @@ export default function Home() {
         <footer className="py-12 px-6 lg:px-12 border-t border-border/50">
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-8">
-              <h3 className="text-2xl font-bold mb-4">Managed AI Operations for agencies and consultants</h3>
+              <h3 className="text-2xl font-bold mb-4">60-second inquiry replies for private clinics</h3>
             </div>
             <div className="grid md:grid-cols-3 gap-8 text-center md:text-left">
               <div>

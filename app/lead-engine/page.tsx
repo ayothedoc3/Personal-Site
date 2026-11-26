@@ -45,7 +45,7 @@ export default function LeadEnginePage() {
           {/* Hero */}
           <section className="text-center max-w-3xl mx-auto">
             <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-lime-400/20 to-emerald-400/20 border border-lime-400/40 text-sm font-semibold tracking-wider text-lime-400 uppercase shadow-lg">
-              For agencies and consultants
+              For private clinics
             </span>
             <h1 className="text-4xl md:text-6xl font-bold leading-tight mt-6">
               Your next lead gets a reply in 60 seconds. Not 6 hours.
@@ -56,8 +56,8 @@ export default function LeadEnginePage() {
             </p>
             <p className="text-lg md:text-xl mt-4 font-semibold">
               We build and run a Lead Engine that replies to every new lead in your voice, with your booking link.
-              From <span className="text-lime-400">{usd(PLANS[0].monthly)}/month</span>, and founding clients pay half
-              the setup fee.
+              From <span className="text-lime-400">{usd(PLANS[0].monthly)}/month</span>, with setup waived for founding
+              clinics.
             </p>
           </section>
 

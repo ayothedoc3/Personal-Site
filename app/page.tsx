@@ -9,9 +9,9 @@ export async function generateMetadata() {
     return buildMetadata({
       site: "aios",
       path: "/",
-      title: "Managed AI Operations for Agencies | AIOS",
+      title: "60-Second Patient Inquiry Replies for Private Clinics | AIOS",
       description:
-        "AIOS builds and manages connected lead-response and operations workflows for agencies and consultants, using your tools, rules and approved context.",
+        "Every new patient inquiry gets a personal reply in under 60 seconds, in your clinic's voice, with your booking link. Done for you, from $750/month.",
     })
   }
   return buildMetadata({

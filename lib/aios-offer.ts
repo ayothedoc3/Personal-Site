@@ -1,5 +1,5 @@
 // Single source of truth for the AIOS paid offer. Every page that mentions
-// prices, the guarantee or the founding-client rate reads from here.
+// prices, the guarantee or the founding-clinic offer reads from here.
 
 export type Plan = {
   id: "engine" | "pro"
@@ -7,7 +7,6 @@ export type Plan = {
   tagline: string
   setup: number
   monthly: number
-  foundingSetup: number
   features: string[]
   highlight: boolean
 }
@@ -16,15 +15,15 @@ export const PLANS: Plan[] = [
   {
     id: "engine",
     name: "Lead Engine",
-    tagline: "Every new lead gets a personal email reply in under 60 seconds.",
+    tagline: "Every new patient inquiry gets a personal email reply in under 60 seconds.",
     setup: 1500,
     monthly: 750,
-    foundingSetup: 750,
     highlight: false,
     features: [
-      "AI-written email reply to every new lead in under 60 seconds",
-      "Written in your voice, with your booking link in every reply",
-      "Instant alert to you with the lead and the reply that went out",
+      "Email reply to every new inquiry in under 60 seconds, day or night",
+      "Written in your clinic's voice, with your booking link in every reply",
+      "Booking and general questions only: no clinical advice, no requests for health details",
+      "Instant alert to your front desk with the inquiry and the reply that went out",
       "Backup reply if the AI is ever unavailable, so no lead waits",
       "1 lead source: your website form or inbox",
       "Monitoring, fixes and voice tuning as your offer changes",
@@ -37,7 +36,6 @@ export const PLANS: Plan[] = [
     tagline: "Reply by email and text, follow up until they book, log it all to your CRM.",
     setup: 2500,
     monthly: 1500,
-    foundingSetup: 1250,
     highlight: true,
     features: [
       "Everything in Lead Engine",
@@ -51,17 +49,19 @@ export const PLANS: Plan[] = [
   },
 ]
 
-export const FOUNDING_SPOTS = 3
+// Founding-clinic offer: setup is waived on one plan for the first few clinics,
+// in exchange for a case study.
+export const FOUNDING: { spots: number; planId: Plan["id"] } = { spots: 3, planId: "engine" }
 
 export const GUARANTEE = {
   title: "The 60-Second Guarantee",
-  short: "Every lead answered in 60 seconds, or your setup fee back.",
-  body: "During your first 30 live days, every eligible lead gets its first reply within 60 seconds of reaching us. If one doesn't, we refund your full setup fee. You keep the system running while we fix it.",
+  short: "Every inquiry answered in 60 seconds, or your first month is free.",
+  body: "During your first 30 live days, every eligible inquiry gets its first reply within 60 seconds of reaching us. If one doesn't, we refund your first month's fee. You keep the system running while we fix it.",
 }
 
 export const TERMS_SUMMARY = [
   "Prices in USD, invoiced monthly",
-  "3-month minimum, then month to month",
+  "Month to month, cancel anytime",
   "AI and email costs included",
   "You own your prompts, templates and lead data",
 ]

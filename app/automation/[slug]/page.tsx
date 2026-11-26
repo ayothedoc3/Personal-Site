@@ -253,7 +253,7 @@ export default async function AutomationDetailPage({ params }: AutomationDetailP
             </h2>
             <p className="text-lg mb-6 max-w-2xl">
               {page.tier === "wedge"
-                ? "Every new lead gets a personal reply in under 60 seconds, in your voice, or your setup fee back."
+                ? "Every new lead gets a personal reply in under 60 seconds, in your voice, or your first month free."
                 : "Score your AI readiness across the Four Cs in about 10 minutes. We send the audit and the three highest-leverage automations for your business."}
             </p>
             <div className="flex flex-wrap items-center gap-4">
