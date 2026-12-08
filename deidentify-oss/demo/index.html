@@ -168,7 +168,9 @@
     }
 
     input.addEventListener("input", () => {
-      pendingModel = pipe ? pendingModel : []
+      // Drop model spans before the next paint. Their offsets belong to the
+      // previous note and would mask the wrong characters until inference returns.
+      pendingModel = []
       render()
       if (!pipe) return
       clearTimeout(timer)

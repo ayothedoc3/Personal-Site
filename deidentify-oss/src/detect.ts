@@ -274,25 +274,49 @@ function acceptableAddress(value: string): boolean {
 }
 
 function tidyAddress(raw: string): Found | null {
-  let value = raw.trim()
-  value = value.split(/\s{2,}/)[0] ?? value
-  const fieldSplit = value.split(
+  // Shrink a window over the source. Rebuilding the address with normalised
+  // commas made "Road,Akure" unfindable, so the span is always a raw slice.
+  let start = 0
+  let end = raw.length
+  const slice = () => raw.slice(start, end)
+  const trimEdges = () => {
+    while (start < end && /[ \t]/.test(raw.charAt(start))) start += 1
+    while (end > start && /[ \t]/.test(raw.charAt(end - 1))) end -= 1
+  }
+  trimEdges()
+
+  const doubleSpace = slice().search(/\s{2,}/)
+  if (doubleSpace !== -1) end = start + doubleSpace
+  trimEdges()
+
+  const field = slice().search(
     /\s+(?=(?:Phone|Tel|Telephone|Mobile|Email|E-mail|DOB|Sex|Gender|NHIS|NIN|MRN|WhatsApp|GSM|Date of birth)\b)/i,
   )
-  value = fieldSplit[0] ?? value
-  const sentence = value.search(/\.\s+(?:She|He|The|Patient|Next|Reviewed|Admitted|Please|Her|His)\b/)
-  if (sentence !== -1) value = value.slice(0, sentence)
-  value = value.replace(/[.,;]+$/g, "").replace(/[ \t]+/g, " ").trim()
-  const parts = value.split(/\s*,\s*/)
-  while (parts.length > 1) {
-    const last = parts[parts.length - 1] ?? ""
-    const firstWord = last.split(/\s+/)[0] ?? ""
-    if (!BAD_ADDRESS_START.test(firstWord)) break
-    parts.pop()
+  if (field !== -1) end = start + field
+  trimEdges()
+
+  const sentence = slice().search(/\.\s+(?:She|He|The|Patient|Next|Reviewed|Admitted|Please|Her|His)\b/)
+  if (sentence !== -1) end = start + sentence
+  trimEdges()
+
+  while (end > start && /[.,;]/.test(raw.charAt(end - 1))) end -= 1
+  trimEdges()
+
+  for (;;) {
+    const current = slice()
+    const comma = current.lastIndexOf(",")
+    if (comma < 0) break
+    const firstWord = current.slice(comma + 1).trim().split(/\s+/)[0] ?? ""
+    if (!firstWord || !BAD_ADDRESS_START.test(firstWord)) break
+    end = start + comma
+    trimEdges()
+    while (end > start && /[.,;]/.test(raw.charAt(end - 1))) end -= 1
+    trimEdges()
   }
-  value = parts.join(", ").trim()
+
+  const value = slice()
   if (!acceptableAddress(value) || bareNumberSuffix(value)) return null
-  return locate(raw, value)
+  return { value, offset: start }
 }
 
 function matchAddresses(text: string): Entity[] {

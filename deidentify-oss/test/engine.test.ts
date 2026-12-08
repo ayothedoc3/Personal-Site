@@ -125,6 +125,12 @@ test("record numbers, NHIS, NIN, postal codes, and SSN", () => {
 
 test("addresses include the area and city, and facility names are left alone", () => {
   assert.equal(one("Address: 22 Oyemekun Road, Akure", "22 Oyemekun Road, Akure")?.label, "ADDRESS")
+  assert.equal(one("Address: 22 Oyemekun Road,Akure", "22 Oyemekun Road,Akure")?.label, "ADDRESS")
+  assert.equal(one("Seen at 18 Oba Akran Avenue,Ikeja,Lagos today", "18 Oba Akran Avenue,Ikeja,Lagos")?.label, "ADDRESS")
+  assert.equal(
+    one("Address: 14 Allen Avenue, Ikeja, She left the card.", "14 Allen Avenue, Ikeja")?.label,
+    "ADDRESS",
+  )
   assert.equal(one("Address: not stated", "not stated"), undefined)
   assert.equal(
     one("She lives at 18 Oba Akran Avenue, Ikeja, Lagos.", "18 Oba Akran Avenue, Ikeja, Lagos")?.label,
