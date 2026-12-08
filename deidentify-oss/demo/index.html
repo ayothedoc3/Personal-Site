@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ayothedoc de-identify demo</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #14221f;
+      --muted: #4d625c;
+      --line: #d5e0dc;
+      --paper: #f4f7f6;
+      --card: #fff;
+      --teal: #0f766e;
+      --teal-ink: #115e59;
+      --warn: #7c2d12;
+      --warn-bg: #fff7ed;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    main { max-width: 1080px; margin: 0 auto; padding: 28px 20px 64px; }
+    h1 { font-size: 2rem; line-height: 1.15; margin: 0 0 8px; }
+    .lede { margin: 0; max-width: 68ch; color: var(--muted); font-size: 1.05rem; }
+    .warn {
+      margin: 20px 0;
+      padding: 12px 14px;
+      border: 1px solid #fdba74;
+      background: var(--warn-bg);
+      color: var(--warn);
+      border-radius: 12px;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.92rem;
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0; font-family: ui-sans-serif, system-ui, sans-serif; }
+    button, .pill {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    button[aria-pressed="true"] { background: var(--teal); color: white; border-color: var(--teal); }
+    button:focus-visible, textarea:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+    section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    h2 { margin: 0 0 10px; font-size: 0.95rem; font-family: ui-sans-serif, system-ui, sans-serif; }
+    textarea, pre {
+      width: 100%;
+      min-height: 320px;
+      margin: 0;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fbfefd;
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      overflow: auto;
+    }
+    textarea { resize: vertical; color: inherit; }
+    .counts { margin-top: 14px; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 0.9rem; }
+    .chip {
+      display: inline-flex;
+      gap: 6px;
+      margin: 4px 6px 0 0;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #ccfbf1;
+      color: var(--teal-ink);
+      font-size: 0.78rem;
+    }
+    .status { color: var(--muted); font-size: 0.8rem; }
+    footer { margin-top: 22px; color: var(--muted); font-size: 0.85rem; max-width: 75ch; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>De-identify a clinical note, on this machine</h1>
+    <p class="lede">Paste synthetic text. The rules run in this page. Nothing you type is uploaded.</p>
+    <p class="warn" role="note">
+      Not a certified HIPAA, GDPR, or NDPR de-identification tool. A person has to review the output before it is shared, stored, or sent to a model. This is a demonstration.
+    </p>
+    <div class="row">
+      <div role="radiogroup" aria-label="De-identification method">
+        <button type="button" data-method="mask" aria-pressed="true">Mask</button>
+        <button type="button" data-method="replace" aria-pressed="false">Replace</button>
+        <button type="button" data-method="hash" aria-pressed="false">Hash</button>
+      </div>
+      <button type="button" id="sample">Nigerian sample</button>
+      <button type="button" id="us-sample">US sample</button>
+      <button type="button" id="clear">Clear</button>
+      <button type="button" id="copy">Copy output</button>
+      <button type="button" id="model">Enable local name model</button>
+      <span class="status" id="model-status">Optional. Downloads model weights once. The note stays in the browser.</span>
+    </div>
+    <div class="grid">
+      <section>
+        <h2>Clinical text</h2>
+        <textarea id="input" aria-label="Clinical text to de-identify" spellcheck="false"></textarea>
+      </section>
+      <section>
+        <h2>De-identified output</h2>
+        <pre id="output" aria-live="polite"></pre>
+      </section>
+    </div>
+    <p class="counts" id="counts"></p>
+    <footer>
+      Regex layer only, unless you enable the model. The model is Xenova/bert-base-NER via transformers.js.
+      It is an English news model: it misses many Nigerian names and can mark ordinary words. Weights come from a CDN. The note is not part of that request.
+    </footer>
+  </main>
+  <script type="module">
+    import { NIGERIAN_SAMPLE, SAMPLE_NOTE, detectEntities, deidentify, mergeTokenEntities, resolveOverlaps } from "../dist/index.js"
+
+    const input = document.querySelector("#input")
+    const output = document.querySelector("#output")
+    const counts = document.querySelector("#counts")
+    const modelStatus = document.querySelector("#model-status")
+    const methodButtons = [...document.querySelectorAll("[data-method]")]
+    let method = "mask"
+    let pipe = null
+
+    function render() {
+      const text = input.value
+      const entities = resolveOverlaps([...detectEntities(text), ...pendingModel])
+      output.textContent = deidentify(text, method, entities) || " "
+      const tally = new Map()
+      for (const entity of entities) tally.set(entity.label, (tally.get(entity.label) ?? 0) + 1)
+      const chips = [...tally.entries()].map(([label, n]) => `<span class="chip">${label} ${n}</span>`).join("")
+      const noun = entities.length === 1 ? "identifier" : "identifiers"
+      counts.innerHTML = `<strong>${entities.length} ${noun} marked.</strong> ${chips || "No PHI detected by the rules."}`
+    }
+
+    let pendingModel = []
+    let timer = 0
+    async function runModel() {
+      if (!pipe) {
+        pendingModel = []
+        render()
+        return
+      }
+      const text = input.value
+      try {
+        const raw = await pipe(text)
+        if (input.value !== text) return
+        pendingModel = mergeTokenEntities(Array.isArray(raw) ? raw : [], text)
+      } catch (error) {
+        pendingModel = []
+        modelStatus.textContent = `Model error: ${String(error?.message || error).slice(0, 180)}`
+      }
+      render()
+    }
+
+    input.addEventListener("input", () => {
+      // Drop model spans before the next paint. Their offsets belong to the
+      // previous note and would mask the wrong characters until inference returns.
+      pendingModel = []
+      render()
+      if (!pipe) return
+      clearTimeout(timer)
+      timer = setTimeout(runModel, 400)
+    })
+
+    for (const button of methodButtons) {
+      button.addEventListener("click", () => {
+        method = button.dataset.method
+        for (const other of methodButtons) other.setAttribute("aria-pressed", String(other === button))
+        render()
+      })
+    }
+
+    document.querySelector("#sample").addEventListener("click", () => { input.value = NIGERIAN_SAMPLE; pendingModel = []; render(); if (pipe) runModel() })
+    document.querySelector("#us-sample").addEventListener("click", () => { input.value = SAMPLE_NOTE; pendingModel = []; render(); if (pipe) runModel() })
+    document.querySelector("#clear").addEventListener("click", () => { input.value = ""; pendingModel = []; render() })
+    document.querySelector("#copy").addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(output.textContent) } catch { /* clipboard may be blocked */ }
+    })
+    document.querySelector("#model").addEventListener("click", async () => {
+      if (pipe) return
+      modelStatus.textContent = "Loading the name model. This downloads weights and does not upload the note."
+      try {
+        const transformers = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1")
+        transformers.env.allowLocalModels = false
+        pipe = await transformers.pipeline("token-classification", "Xenova/bert-base-NER", { dtype: "q8" })
+        modelStatus.textContent = "Local name model is on. It can both find names and mark the wrong words."
+        await runModel()
+      } catch (error) {
+        modelStatus.textContent = `Model unavailable: ${String(error?.message || error).slice(0, 180)}`
+      }
+    })
+
+    input.value = NIGERIAN_SAMPLE
+    render()
+  </script>
+</body>
+</html>
