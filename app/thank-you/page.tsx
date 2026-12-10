@@ -17,8 +17,14 @@ export async function generateMetadata() {
   })
 }
 
-export default async function ThankYouPage() {
+export default async function ThankYouPage({
+  searchParams,
+}: {
+  searchParams?: Promise<{ type?: string }>
+}) {
   const site = await getSiteKey()
+  const type = (await searchParams)?.type
+  const readiness = type === "healthcare_ai_readiness"
 
   if (site === "aios") {
     return (
@@ -46,11 +52,15 @@ export default async function ThankYouPage() {
         <LeadThankYou
           site="healthcare"
           heading="Your healthcare AI enquiry has been received"
-          message="We will review the use case, project stage and requested outcome, then reply with the most useful next step. This confirmation is not medical, regulatory or legal advice."
+          message={
+            readiness
+              ? "A person will read the organisation, the concerns and the note, then reply by email. Please do not send patient-identifiable information. This confirmation is not medical, regulatory or legal advice."
+              : "We will review the use case, project stage and requested outcome, then reply with the most useful next step. This confirmation is not medical, regulatory or legal advice."
+          }
           bookingUrl={process.env.HEALTHCARE_BOOKING_URL}
           contactEmail={sites.healthcare.contactEmail}
-          nextHref="/healthcare-ai-pilot-readiness"
-          nextLabel="Review the Pilot Readiness Sprint"
+          nextHref={readiness ? "/ai-readiness" : "/healthcare-ai-pilot-readiness"}
+          nextLabel={readiness ? "Back to the AI readiness check" : "Review the Pilot Readiness Sprint"}
         />
       </main>
       <HealthcareFooter />

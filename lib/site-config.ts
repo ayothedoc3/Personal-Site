@@ -80,6 +80,7 @@ export const HEALTHCARE_ONLY_PREFIXES = [
   "/method",
   "/case-studies",
   "/healthcare-ai-pilot-readiness",
+  "/ai-readiness",
   "/insights",
   "/ayo",
   "/medical-disclaimer",

@@ -46,6 +46,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/method",
     "/case-studies",
     "/healthcare-ai-pilot-readiness",
+    "/ai-readiness",
     "/tools/de-identify",
     "/insights",
     "/about",

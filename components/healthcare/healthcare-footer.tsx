@@ -14,6 +14,7 @@ const whoWeHelp = [
   { href: "/who-we-help/africa-market-entry", label: "African Market Entry" },
 ]
 const company = [
+  { href: "/ai-readiness", label: "Safe AI for clinics" },
   { href: "/healthcare-ai-pilot-readiness", label: "Pilot Readiness Sprint" },
   { href: "/about", label: "About" },
   { href: "/method", label: "Method" },
