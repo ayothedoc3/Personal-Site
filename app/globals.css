@@ -201,6 +201,25 @@
   animation: bounce-slow 4s ease-in-out infinite;
 }
 
+@keyframes ai-readiness-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.ai-readiness-marquee {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent);
+}
+
+.ai-readiness-marquee-track {
+  animation: ai-readiness-marquee 80s linear infinite;
+}
+
+.ai-readiness-marquee:hover .ai-readiness-marquee-track,
+.ai-readiness-marquee:focus-within .ai-readiness-marquee-track {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -209,5 +228,45 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .ai-readiness-marquee {
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+    overflow: visible;
+  }
+
+  .ai-readiness-marquee-track {
+    animation: none !important;
+    transform: none !important;
+    display: block;
+    width: 100% !important;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+
+  .ai-readiness-marquee-copy {
+    display: none !important;
+  }
+
+  .ai-readiness-marquee-list {
+    display: flex !important;
+    flex-wrap: wrap;
+    width: 100% !important;
+    max-width: 100%;
+    gap: 0.75rem;
+  }
+
+  .ai-readiness-marquee-item {
+    flex: 0 1 28rem;
+    width: min(100%, 28rem);
+    max-width: 100%;
+    padding-inline: 0;
+  }
+
+  .ai-readiness-marquee-card {
+    width: 100% !important;
+    max-width: 100%;
   }
 }
