@@ -1,0 +1,38 @@
+{
+  "name": "ayothedoc-deidentify",
+  "version": "0.1.0",
+  "description": "On-device clinical text de-identification. Regex rules plus an optional in-browser name model. Not a certified HIPAA, GDPR, or NDPR tool.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "deidentify": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.test.json --noEmit",
+    "test": "node --experimental-strip-types --test test/*.test.ts",
+    "eval": "node --experimental-strip-types eval/evaluate.ts",
+    "demo": "npm run build && node --experimental-strip-types scripts/serve-demo.ts",
+    "cli": "node --experimental-strip-types src/cli.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.8.0"
+  }
+}
