@@ -89,7 +89,7 @@ export function BusinessAudit({ className }: BusinessAuditProps) {
           Get Your AIOS Readiness Report
         </h2>
         <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-          We analyze your agency or consulting firm to find the best first workflows for your AI Operating System.
+          We analyze your business to find the best first workflows for your AI Operating System.
         </p>
       </div>
 
@@ -193,7 +193,7 @@ export function BusinessAudit({ className }: BusinessAuditProps) {
 
             <div>
               <label className="block text-sm font-medium mb-2">
-                Hours Spent on Manual Agency Ops Daily *
+                Hours Spent on Manual Ops Daily *
               </label>
               <Input
                 type="number"

@@ -45,7 +45,7 @@ export default function LeadEnginePage() {
           {/* Hero */}
           <section className="text-center max-w-3xl mx-auto">
             <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-lime-400/20 to-emerald-400/20 border border-lime-400/40 text-sm font-semibold tracking-wider text-lime-400 uppercase shadow-lg">
-              For agencies and consultants
+              For business owners
             </span>
             <h1 className="text-4xl md:text-6xl font-bold leading-tight mt-6">
               Your next lead gets a reply in 60 seconds. Not 6 hours.

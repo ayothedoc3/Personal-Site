@@ -300,7 +300,7 @@ export default function AuditPage() {
                     name="optin_marketing"
                     checked={formData.optin_marketing}
                     onChange={(e) => setFormData(prev => ({ ...prev, optin_marketing: e.target.checked }))}
-                    label="Also send me AI operations tips for agencies"
+                    label="Also send me AI operations tips for business owners"
                   />
 
                   {formError ? <p role="alert" className="text-sm text-red-500">{formError}</p> : null}

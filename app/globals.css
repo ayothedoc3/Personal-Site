@@ -270,3 +270,57 @@
     max-width: 100%;
   }
 }
+
+/* AIOS site theme. aios.ayothedoc.com is always light and pastel. The tokens
+   below re-point the shared theme variables, and the old lime and emerald
+   accents, to the AIOS palette, so every AIOS page picks up the new look
+   without touching its markup. The healthcare site is not affected. */
+body[data-site="aios"] {
+  color-scheme: light;
+  --background: #fffbf5;
+  --foreground: #1d1b3a;
+  --card: #ffffff;
+  --card-foreground: #1d1b3a;
+  --popover: #ffffff;
+  --popover-foreground: #1d1b3a;
+  --primary: #1d1b3a;
+  --primary-foreground: #ffffff;
+  --secondary: #f3eeff;
+  --secondary-foreground: #1d1b3a;
+  --muted: #f3eeff;
+  --muted-foreground: #55536e;
+  --accent: #b93a1e;
+  --accent-foreground: #ffffff;
+  --destructive: #b91c1c;
+  --destructive-foreground: #ffffff;
+  --border: #eadfd3;
+  --input: #dccfc0;
+  --ring: #8e72e3;
+
+  /* Old accent colours, re-pointed. */
+  --color-lime-200: #ffd6cb;
+  --color-lime-300: #ffb3a1;
+  --color-lime-400: #c2401f;
+  --color-lime-500: #a83218;
+  --color-emerald-200: #ffe4d9;
+  --color-emerald-300: #ffb3a1;
+  --color-emerald-400: #d9502e;
+  --color-emerald-500: #a83218;
+  --color-cyan-200: #e9e0ff;
+  --color-cyan-300: #c9b6ff;
+  --color-cyan-400: #7a5fd6;
+  --color-teal-400: #c2401f;
+  --color-teal-500: #b93a1e;
+  --color-teal-600: #b93a1e;
+  --color-teal-700: #b93a1e;
+  --color-green-400: #3f3ba0;
+  --color-green-500: #3f3ba0;
+  --color-purple-400: #7a5fd6;
+  --color-blue-400: #2f6fd0;
+  --color-red-400: #c81e1e;
+  --color-red-500: #b91c1c;
+  --color-amber-400: #a16207;
+  --color-yellow-400: #a16207;
+  /* Dark text that sat on lime buttons now sits on coral, so it turns white. */
+  --color-gray-900: #ffffff;
+}

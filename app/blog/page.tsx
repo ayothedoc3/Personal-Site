@@ -6,9 +6,9 @@ import { buildMetadata } from "@/lib/seo"
 export const metadata = buildMetadata({
   site: "aios",
   path: "/blog",
-  title: "AI Operations Blog for Agencies | AIOS",
+  title: "AI Operations Blog for Business Owners | AIOS",
   description:
-    "Practical thinking on AI operations for agencies and consultants: faster lead response, less busywork, and systems that run the repetitive work for you.",
+    "Practical thinking on AI operations for business owners: faster lead response, less busywork, and systems that run the repetitive work for you.",
 })
 
 // Posts come from the database (managed in admin), so render dynamically and
@@ -84,7 +84,7 @@ export default async function Blog() {
             id="blog-subtitle"
             style={{ animationDelay: "0.6s" }}
           >
-            Practical thinking on AI operations for agencies and consultants: faster lead response, less busywork, and
+            Practical thinking on AI operations for business owners: faster lead response, less busywork, and
             systems that run the repetitive work for you.
           </p>
         </div>
