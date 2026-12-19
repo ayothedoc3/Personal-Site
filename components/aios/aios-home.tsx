@@ -166,6 +166,30 @@ function FitCallButton({ cta, label = "Book a 15-minute fit call", tone = "dark"
   )
 }
 
+const FEATURED_ROLE_NAMES = [
+  "Social Media Manager",
+  "SEO Specialist",
+  "Sales Manager",
+  "Executive Assistant",
+  "Customer Support",
+  "Copywriter",
+]
+const FEATURED_ROLES = FEATURED_ROLE_NAMES.map((name) => {
+  const role = MORE_ROLES.find((r) => r.name === name)
+  if (!role) throw new Error(`Unknown featured role "${name}"`)
+  return role
+})
+const OTHER_ROLES = MORE_ROLES.filter((r) => !FEATURED_ROLE_NAMES.includes(r.name))
+
+const ROLE_GRID = "grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-4"
+
+const roleCard = (role: { name: string; body: string }) => (
+  <div key={role.name} className="flex flex-col gap-2 rounded-[18px] border border-[#E4DAFA] bg-white p-5">
+    <h3 className="text-[19px] font-semibold">{role.name}</h3>
+    <p className="text-[15px] text-[#55536E]">{role.body}</p>
+  </div>
+)
+
 export default function Home() {
   const carouselRef = useRef<HTMLDivElement>(null)
   const scrollCarousel = (direction: 1 | -1) => {
@@ -185,11 +209,11 @@ export default function Home() {
             <div className="flex min-w-0 flex-[1_1_400px] flex-col gap-6 pb-16">
               <div className={`${EYEBROW} text-[#B93A1E]`}>Managed AI employees for business owners</div>
               <h1 className="text-[clamp(38px,4.6vw,60px)] font-bold leading-[1.04] tracking-[-0.03em]">
-                AI employees that arrive hired, trained and managed.
+                Every lead answered in under 60 seconds.
               </h1>
               <p className="max-w-[540px] text-xl text-[#55536E]">
-                We build them around your business, connect them to the tools you already use, and keep them running.
-                You never open a prompt box.
+                We build your AI employees, connect them to the tools you already use, and keep them running. You never
+                open a prompt box.
               </p>
               <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
                 <FitCallButton cta="home_hero_start" />
@@ -201,7 +225,7 @@ export default function Home() {
                   Send a test lead, see the reply
                 </Link>
               </div>
-              <p className="text-[15px] text-[#55536E]">{GUARANTEE.short}</p>
+              <p className="text-[15px] text-[#55536E]">Guaranteed for your first 30 live days, or your setup fee back.</p>
             </div>
 
             <div className="flex min-w-0 flex-[1.5_1_520px] items-end justify-center">
@@ -344,14 +368,16 @@ export default function Home() {
                 Add to your team{" "}
                 <span className="text-[15px] font-medium text-[#55536E]">· any role below, scoped on your fit call</span>
               </div>
-              <div className="grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-4">
-                {MORE_ROLES.map((role) => (
-                  <div key={role.name} className="flex flex-col gap-2 rounded-[18px] border border-[#E4DAFA] bg-white p-5">
-                    <h3 className="text-[19px] font-semibold">{role.name}</h3>
-                    <p className="text-[15px] text-[#55536E]">{role.body}</p>
-                  </div>
-                ))}
-              </div>
+              <div className={ROLE_GRID}>{FEATURED_ROLES.map(roleCard)}</div>
+              <details className="group mt-4">
+                <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-full border border-[#E4DAFA] bg-white px-5 font-semibold [&::-webkit-details-marker]:hidden">
+                  <span className="text-xl leading-none transition-transform group-open:rotate-45" aria-hidden>
+                    +
+                  </span>
+                  {OTHER_ROLES.length} more roles
+                </summary>
+                <div className={`${ROLE_GRID} mt-4`}>{OTHER_ROLES.map(roleCard)}</div>
+              </details>
               <p className="mt-6 text-[#55536E]">
                 Need a different role? Tell us the job on the fit call. If an AI employee can do it reliably, we&apos;ll
                 scope it.
