@@ -55,8 +55,8 @@ export const FOUNDING_SPOTS = 3
 
 export const GUARANTEE = {
   title: "The 60-Second Guarantee",
-  short: "Every lead answered in 60 seconds, or your setup fee back.",
-  body: "During your first 30 live days, every eligible lead gets its first reply within 60 seconds of reaching us. If one doesn't, we refund your full setup fee. You keep the system running while we fix it.",
+  short: "Every lead answered within 60 seconds, or your setup fee back.",
+  body: "During your first 30 live days, every genuine inquiry that reaches us through a form or inbox we connected gets its first reply within 60 seconds, day or night. If one doesn't, we refund your full setup fee. You keep the system running while we fix it.",
 }
 
 export const TERMS_SUMMARY = [

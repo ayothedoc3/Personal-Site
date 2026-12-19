@@ -32,7 +32,17 @@ const HOME_FAQS: FaqEntry[] = [
   },
   {
     question: "What does it cost?",
-    answer: `Plans start at ${usd(PLANS[0].monthly)} a month plus a one-time setup fee, backed by the 60-Second Guarantee. Founding clients pay half the setup fee.`,
+    answer: `Plans start at ${usd(PLANS[0].monthly)} a month plus a one-time setup fee, backed by the 60-Second Guarantee. Founding clients pay half the setup fee. Email replies go live 24 to 36 hours after kickoff.`,
+  },
+  {
+    question: "What counts as a lead?",
+    answer:
+      "A genuine inquiry with a valid email address that reaches us through a form or inbox we connected during setup. Each one gets its first reply within 60 seconds, day or night, and that is what the guarantee measures. Spam and test submissions are not counted.",
+  },
+  {
+    question: "What if I want to cancel?",
+    answer:
+      "Plans have a 3-month minimum, then run month to month. After that you can cancel with 30 days' written notice, and we hand over your prompts, reply templates and an export of your lead data.",
   },
   {
     question: "Do I need to be technical?",
@@ -42,7 +52,7 @@ const HOME_FAQS: FaqEntry[] = [
 
 const LEAD_TEAM: { id: CharacterId; tag: string; tint: string; body: string }[] = [
   { id: "lr", tag: "Starter", tint: "#FFE4D9", body: "Replies to every new lead by email in under 60 seconds, in your voice, with your booking link." },
-  { id: "rp", tag: "Starter", tint: "#FFF0C2", body: "Alerts you the moment a lead arrives, with the reply that went out, and sends a monthly response-time report." },
+  { id: "rp", tag: "Starter", tint: "#FFF0C2", body: "Alerts you the moment a lead arrives, shows the reply that went out, and sends a monthly response-time report." },
   { id: "fr", tag: "Full team", tint: "#DCEAFF", body: "Runs a 5-day follow-up sequence that stops the moment the lead books or texts back." },
   { id: "tr", tag: "Full team", tint: "#E9E0FF", body: "Texts US leads who opt in on your form, so they hear from you on the channel they check first." },
   { id: "cc", tag: "Full team", tint: "#FFE0EC", body: "Logs every lead and every reply to your CRM. HubSpot is built in, others are added during setup." },
@@ -156,6 +166,30 @@ function FitCallButton({ cta, label = "Book a 15-minute fit call", tone = "dark"
   )
 }
 
+const FEATURED_ROLE_NAMES = [
+  "Social Media Manager",
+  "SEO Specialist",
+  "Sales Manager",
+  "Executive Assistant",
+  "Customer Support",
+  "Copywriter",
+]
+const FEATURED_ROLES = FEATURED_ROLE_NAMES.map((name) => {
+  const role = MORE_ROLES.find((r) => r.name === name)
+  if (!role) throw new Error(`Unknown featured role "${name}"`)
+  return role
+})
+const OTHER_ROLES = MORE_ROLES.filter((r) => !FEATURED_ROLE_NAMES.includes(r.name))
+
+const ROLE_GRID = "grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-4"
+
+const roleCard = (role: { name: string; body: string }) => (
+  <div key={role.name} className="flex flex-col gap-2 rounded-[18px] border border-[#E4DAFA] bg-white p-5">
+    <h3 className="text-[19px] font-semibold">{role.name}</h3>
+    <p className="text-[15px] text-[#55536E]">{role.body}</p>
+  </div>
+)
+
 export default function Home() {
   const carouselRef = useRef<HTMLDivElement>(null)
   const scrollCarousel = (direction: 1 | -1) => {
@@ -175,11 +209,11 @@ export default function Home() {
             <div className="flex min-w-0 flex-[1_1_400px] flex-col gap-6 pb-16">
               <div className={`${EYEBROW} text-[#B93A1E]`}>Managed AI employees for business owners</div>
               <h1 className="text-[clamp(38px,4.6vw,60px)] font-bold leading-[1.04] tracking-[-0.03em]">
-                AI employees that arrive hired, trained and managed.
+                Every lead answered in under 60 seconds.
               </h1>
               <p className="max-w-[540px] text-xl text-[#55536E]">
-                We build them around your business, connect them to the tools you already use, and keep them running.
-                You never open a prompt box.
+                We build your AI employees, connect them to the tools you already use, and keep them running. You never
+                open a prompt box.
               </p>
               <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
                 <FitCallButton cta="home_hero_start" />
@@ -188,10 +222,10 @@ export default function Home() {
                   onClick={() => trackEvent("cta_click", { cta: "home_hero_demo", destination: "/demo" })}
                   className="flex min-h-11 items-center font-semibold text-[#1D1B3A] underline decoration-[#1D1B3A]/30 underline-offset-4 hover:decoration-[#1D1B3A]"
                 >
-                  Watch the live demo
+                  Send a test lead, see the reply
                 </Link>
               </div>
-              <p className="text-[15px] text-[#55536E]">{GUARANTEE.short}</p>
+              <p className="text-[15px] text-[#55536E]">Guaranteed for your first 30 live days, or your setup fee back.</p>
             </div>
 
             <div className="flex min-w-0 flex-[1.5_1_520px] items-end justify-center">
@@ -225,7 +259,7 @@ export default function Home() {
             <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-3">
               <div className={`${EYEBROW} text-[#55536E]`}>On your mind</div>
               {[
-                "Did anyone reply to that enquiry from last night?",
+                "Did anyone reply to that inquiry from last night?",
                 "I still haven't followed up on those three quotes.",
                 "I have no idea how fast we answer leads.",
               ].map((worry) => (
@@ -239,10 +273,10 @@ export default function Home() {
               ))}
             </div>
             <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-3">
-              <div className={`${EYEBROW} text-[#B93A1E]`}>Handled by your team</div>
+              <div className={`${EYEBROW} text-[#B93A1E]`}>Handled by your AI team</div>
               {(
                 [
-                  ["Replied to a new enquiry in under 60 seconds", "lr"],
+                  ["Replied to a new inquiry in under 60 seconds", "lr"],
                   ["Followed up with three leads who went quiet", "fr"],
                   ["Sent your monthly response-time report", "rp"],
                 ] as [string, CharacterId][]
@@ -261,8 +295,8 @@ export default function Home() {
           </Animated>
           <p className="text-sm text-[#55536E]">Example activity.</p>
           <p className="max-w-[720px] text-[19px] text-[#55536E]">
-            Most AI employee apps hand you the software and leave the hiring, training and managing to you. We do all
-            three, and we stay on to keep it working.
+            Most AI tools hand you the software and leave the setup, tuning and babysitting to you. We do all of it,
+            and we stay on to keep it working.
           </p>
         </section>
 
@@ -274,8 +308,8 @@ export default function Home() {
                 <div className={`${EYEBROW} text-[#B93A1E]`}>The team we run for you</div>
                 <h2 className={H2}>Find the AI employee for the job.</h2>
                 <p className="text-[19px] text-[#55536E]">
-                  One team, one invoice. Most clients start with the lead roles, which go live 24 to 36 hours after
-                  kickoff, then add the employees their business needs.
+                  One team, one invoice. Start with the lead roles, which go live 24 to 36 hours after kickoff, then
+                  add employees as your business needs them.
                 </p>
               </div>
               <div className="flex gap-3">
@@ -334,14 +368,16 @@ export default function Home() {
                 Add to your team{" "}
                 <span className="text-[15px] font-medium text-[#55536E]">· any role below, scoped on your fit call</span>
               </div>
-              <div className="grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-4">
-                {MORE_ROLES.map((role) => (
-                  <div key={role.name} className="flex flex-col gap-2 rounded-[18px] border border-[#E4DAFA] bg-white p-5">
-                    <h3 className="text-[19px] font-semibold">{role.name}</h3>
-                    <p className="text-[15px] text-[#55536E]">{role.body}</p>
-                  </div>
-                ))}
-              </div>
+              <div className={ROLE_GRID}>{FEATURED_ROLES.map(roleCard)}</div>
+              <details className="group mt-4">
+                <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-full border border-[#E4DAFA] bg-white px-5 font-semibold [&::-webkit-details-marker]:hidden">
+                  <span className="text-xl leading-none transition-transform group-open:rotate-45" aria-hidden>
+                    +
+                  </span>
+                  {OTHER_ROLES.length} more roles
+                </summary>
+                <div className={`${ROLE_GRID} mt-4`}>{OTHER_ROLES.map(roleCard)}</div>
+              </details>
               <p className="mt-6 text-[#55536E]">
                 Need a different role? Tell us the job on the fit call. If an AI employee can do it reliably, we&apos;ll
                 scope it.
@@ -354,7 +390,7 @@ export default function Home() {
         <section id="day" className={`${WRAP} flex scroll-mt-20 flex-col gap-10 pt-24`}>
           <div className="flex max-w-[720px] flex-col gap-3.5">
             <div className={`${EYEBROW} text-[#B93A1E]`}>A day on shift</div>
-            <h2 className={H2}>What your team does while you work.</h2>
+            <h2 className={H2}>What your team does while you sleep.</h2>
           </div>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-5">
             <Animated className="flex flex-col gap-4 rounded-[26px] bg-[#FFE4D9] p-[30px]">
@@ -362,7 +398,7 @@ export default function Home() {
                 <div className={`${EYEBROW} text-[#55536E]`}>11:42 pm</div>
                 <AiosCharacter id="lr" decorative className="-mb-2 -mr-1.5 -mt-2.5 h-auto w-[92px] flex-none" />
               </div>
-              <h3 className="text-[25px] font-semibold leading-[1.15]">A new enquiry comes in.</h3>
+              <h3 className="text-[25px] font-semibold leading-[1.15]">A new inquiry comes in.</h3>
               <p className="text-[#55536E]">
                 Lead Responder replies in your voice, with your booking link, before the lead has moved on.
               </p>
@@ -454,7 +490,7 @@ export default function Home() {
 
         {/* Comparison */}
         <section className={`${WRAP} flex flex-col gap-8 pb-24`}>
-          <h2 className={`${H2} max-w-[760px]`}>An app gives you AI employees. We give you a managed team.</h2>
+          <h2 className={`${H2} max-w-[760px]`}>An app hands you AI employees. We hand you a managed team.</h2>
           <div className="overflow-x-auto">
             <table className="w-full min-w-[640px] border-separate border-spacing-0 overflow-hidden rounded-[20px] border border-[#EADFD3] bg-white text-left">
               <thead>
