@@ -15,8 +15,8 @@ export type Plan = {
 export const PLANS: Plan[] = [
   {
     id: "engine",
-    name: "Lead Engine",
-    tagline: "Every new lead gets a personal email reply in under 60 seconds.",
+    name: "Starter team",
+    tagline: "Two AI employees: Lead Responder and Reporter. Every new lead gets a personal email reply in under 60 seconds.",
     setup: 1500,
     monthly: 750,
     foundingSetup: 750,
@@ -33,14 +33,14 @@ export const PLANS: Plan[] = [
   },
   {
     id: "pro",
-    name: "Lead Engine Pro",
-    tagline: "Reply by email and text, follow up until they book, log it all to your CRM.",
+    name: "Full team",
+    tagline: "Five AI employees. Reply by email and text, follow up until they book, log it all to your CRM.",
     setup: 2500,
     monthly: 1500,
     foundingSetup: 1250,
     highlight: true,
     features: [
-      "Everything in Lead Engine",
+      "Everything in the Starter team",
       "Text message reply to US leads who opt in on your form",
       "5-day follow-up sequence that stops the moment they book or text back",
       "Every lead logged to your CRM (HubSpot built in, others during setup)",

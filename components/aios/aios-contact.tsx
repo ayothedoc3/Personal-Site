@@ -10,7 +10,7 @@ const CONTACT_FAQS: FaqEntry[] = [
   {
     question: "How long until it's live?",
     answer:
-      "Email replies go live within 7 days of kickoff. Text replies on Lead Engine Pro switch on once US carrier registration clears, usually 1 to 3 weeks.",
+      "Email replies go live 24 to 36 hours after kickoff, once we have your access and answers. Text replies on the Full team plan switch on once US carrier registration clears, usually 1 to 3 weeks.",
   },
   {
     question: "Do you run it for me, or just set it up?",
@@ -19,7 +19,7 @@ const CONTACT_FAQS: FaqEntry[] = [
   },
   {
     question: "What does it cost?",
-    answer: `Lead Engine is ${usd(PLANS[0].monthly)}/month plus ${usd(PLANS[0].setup)} setup. Lead Engine Pro is ${usd(PLANS[1].monthly)}/month plus ${usd(PLANS[1].setup)} setup. Founding clients pay half the setup fee.`,
+    answer: `The Starter team is ${usd(PLANS[0].monthly)}/month plus ${usd(PLANS[0].setup)} setup. The Full team is ${usd(PLANS[1].monthly)}/month plus ${usd(PLANS[1].setup)} setup. Founding clients pay half the setup fee.`,
   },
   {
     question: "Does this replace my team?",
@@ -156,7 +156,7 @@ export default function Contact() {
                 </h2>
                 <p className="text-muted-foreground text-lg leading-relaxed mb-8 hover:text-foreground/80 transition-colors duration-300">
                   No payment today. We review your lead flow, recommend the right plan and send a start date. Email
-                  replies are live within 7 days of kickoff.
+                  replies are live 24 to 36 hours after kickoff.
                 </p>
               </div>
 

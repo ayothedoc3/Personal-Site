@@ -28,8 +28,8 @@ const steps = [
   },
   {
     n: "03",
-    title: "Live in 7 days",
-    body: "Email replies go live within 7 days of kickoff. We monitor every lead and send you a monthly response-time report.",
+    title: "Live in 24 to 36 hours",
+    body: "Email replies go live 24 to 36 hours after kickoff, once we have your access and answers. We monitor every lead and send you a monthly response-time report.",
   },
 ]
 
@@ -64,7 +64,7 @@ const faqs: FaqEntry[] = [
   {
     question: "How do text messages work?",
     answer:
-      "On Lead Engine Pro, leads who tick an SMS consent box on your form get a text reply too. US carriers require your business to be registered for business texting first (A2P 10DLC). We handle the paperwork with your EIN. Approval usually takes 1 to 3 weeks, and email replies run in the meantime. Carrier registration fees (about $50 one time) are passed through at cost.",
+      "On the Full team plan, leads who tick an SMS consent box on your form get a text reply too. US carriers require your business to be registered for business texting first (A2P 10DLC). We handle the paperwork with your EIN. Approval usually takes 1 to 3 weeks, and email replies run in the meantime. Carrier registration fees (about $50 one time) are passed through at cost.",
   },
   {
     question: "What happens when a lead replies or books?",
@@ -209,7 +209,7 @@ export default function OfferPage() {
           <section className="mt-20">
             <div className="text-center">
               <div className="text-xs font-semibold uppercase tracking-[0.2em] text-lime-400">How it works</div>
-              <h2 className="mt-3 text-3xl font-bold md:text-4xl">From first call to live in 7 days</h2>
+              <h2 className="mt-3 text-3xl font-bold md:text-4xl">From kickoff to live in 24 to 36 hours</h2>
             </div>
             <div className="mt-10 grid gap-5 md:grid-cols-3">
               {steps.map((step) => (

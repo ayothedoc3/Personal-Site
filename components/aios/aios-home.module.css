@@ -1,0 +1,81 @@
+/* Motion for the AIOS homepage. Everything is visible and still by default.
+   Animation is added only for visitors who have not asked for reduced motion,
+   and only once the page script has armed it, so nothing depends on JS to show. */
+
+.carousel {
+  scrollbar-width: none;
+}
+.carousel::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .float {
+    animation: aios-float 4.2s ease-in-out infinite;
+    animation-delay: var(--d, 0s);
+  }
+
+  .armed .step {
+    opacity: 0;
+  }
+  .armed .bar {
+    transform: scaleY(0);
+  }
+
+  .live .step {
+    animation: aios-step-in 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--d, 0s);
+  }
+  .live .bar {
+    transform-origin: bottom;
+    animation: aios-bar-grow 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--d, 0s);
+  }
+  .live .tick {
+    animation: aios-tick-pop 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+    animation-delay: var(--d, 0s);
+  }
+
+  .carousel {
+    scroll-behavior: smooth;
+  }
+}
+
+@keyframes aios-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes aios-step-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes aios-bar-grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes aios-tick-pop {
+  from {
+    transform: scale(0.4);
+  }
+  to {
+    transform: scale(1);
+  }
+}
