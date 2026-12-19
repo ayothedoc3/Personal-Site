@@ -16,6 +16,14 @@ import { faqPageJsonLd } from "@/lib/structured-data"
 import { TrackedLink } from "@/components/tracked-link"
 import { Reveal } from "@/components/motion/reveal"
 import motion from "@/components/motion/reveal.module.css"
+import { HealthcareArtDefs, ServiceScreen, SpotArt, type SpotId } from "./visuals"
+
+const AUDIENCE_ART: Record<string, SpotId> = {
+  "healthtech-startups": "rocket",
+  "healthcare-organisations": "hospital",
+  "medtech-robotics-companies": "device",
+  "africa-market-entry": "globe",
+}
 
 const problems = [
   "AI ideas with no use-case priority",
@@ -83,6 +91,7 @@ export function HealthcareHome() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageJsonLd(healthcareFaqs)) }}
       />
+      <HealthcareArtDefs />
       <HealthcareHeader />
 
       <main id="main-content" tabIndex={-1}>
@@ -152,16 +161,14 @@ export function HealthcareHome() {
         <section className={`${SECTION} py-20 lg:py-24`}>
           <h2 className={`${H2} max-w-3xl`}>Built for teams putting AI into healthcare products and operations</h2>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {audiences.map((a, i) => (
+            {audiences.map((a) => (
               <Link
                 key={a.slug}
                 href={`/who-we-help/${a.slug}`}
                 className={`${CARD} group flex flex-col p-6 transition-transform duration-200 hover:-translate-y-1`}
               >
-                <span className="grid h-12 w-12 place-items-center rounded-2xl" style={{ background: pastel(i) }}>
-                  <a.icon className="h-6 w-6" aria-hidden />
-                </span>
-                <h3 className="mt-5 text-lg font-bold">{a.title}</h3>
+                <SpotArt id={AUDIENCE_ART[a.slug]} className="h-20 w-20" />
+                <h3 className="mt-4 text-lg font-bold">{a.title}</h3>
                 <p className="mt-2 flex-1 text-[15px] leading-relaxed text-[#55536E]">{a.blurb}</p>
                 <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#B93A1E]">
                   Learn more
@@ -245,28 +252,23 @@ export function HealthcareHome() {
             <Eyebrow>Solutions</Eyebrow>
             <h2 className={`${H2} mt-4`}>Four healthcare AI services</h2>
             <div className="mt-10 grid gap-5 md:grid-cols-2">
-              {pillars.map((p, i) => (
+              {pillars.map((p) => (
                 <Link
                   key={p.slug}
                   href={`/solutions/${p.slug}`}
-                  className={`${CARD} group flex gap-5 p-7 transition-transform duration-200 hover:-translate-y-1`}
+                  className={`${CARD} group flex flex-col p-6 transition-transform duration-200 hover:-translate-y-1 sm:p-7`}
                 >
-                  <span
-                    className="grid h-14 w-14 flex-none place-items-center rounded-2xl"
-                    style={{ background: pastel(i) }}
-                  >
-                    <p.icon className="h-7 w-7" aria-hidden />
+                  <Reveal className="flex min-h-[188px] flex-col justify-center rounded-2xl bg-[#FBF7F1] p-4 sm:p-5">
+                    <ServiceScreen slug={p.slug} />
+                  </Reveal>
+                  <span className="mt-6 flex items-start justify-between gap-4">
+                    <h3 className="text-xl font-bold">{p.title}</h3>
+                    <ArrowRight
+                      className="mt-1 h-5 w-5 flex-none text-[#55536E] transition-transform group-hover:translate-x-0.5"
+                      aria-hidden
+                    />
                   </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="flex items-start justify-between gap-4">
-                      <h3 className="text-xl font-bold">{p.title}</h3>
-                      <ArrowRight
-                        className="mt-1 h-5 w-5 flex-none text-[#55536E] transition-transform group-hover:translate-x-0.5"
-                        aria-hidden
-                      />
-                    </span>
-                    <span className="mt-2 block text-[15px] leading-relaxed text-[#55536E]">{p.positioning}</span>
-                  </span>
+                  <span className="mt-2 block text-[15px] leading-relaxed text-[#55536E]">{p.positioning}</span>
                 </Link>
               ))}
             </div>
