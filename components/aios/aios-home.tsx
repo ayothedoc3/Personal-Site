@@ -209,11 +209,11 @@ export default function Home() {
             <div className="flex min-w-0 flex-[1_1_400px] flex-col gap-6 pb-16">
               <div className={`${EYEBROW} text-[#B93A1E]`}>Managed AI employees for business owners</div>
               <h1 className="text-[clamp(38px,4.6vw,60px)] font-bold leading-[1.04] tracking-[-0.03em]">
-                Every lead answered in under 60 seconds.
+                AI employees that arrive hired, trained and managed.
               </h1>
               <p className="max-w-[540px] text-xl text-[#55536E]">
-                We build your AI employees, connect them to the tools you already use, and keep them running. You never
-                open a prompt box.
+                We build them around your business, connect them to the tools you already use, and keep them running.
+                You never open a prompt box.
               </p>
               <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
                 <FitCallButton cta="home_hero_start" />
@@ -225,7 +225,7 @@ export default function Home() {
                   Send a test lead, see the reply
                 </Link>
               </div>
-              <p className="text-[15px] text-[#55536E]">Guaranteed for your first 30 live days, or your setup fee back.</p>
+              <p className="text-[15px] text-[#55536E]">{GUARANTEE.short}</p>
             </div>
 
             <div className="flex min-w-0 flex-[1.5_1_520px] items-end justify-center">
