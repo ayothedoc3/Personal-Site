@@ -9,6 +9,8 @@ type ThemeProviderProps = {
   children: React.ReactNode
   defaultTheme?: Theme
   storageKey?: string
+  /** When set, this theme always applies and the stored choice is ignored. */
+  forcedTheme?: Exclude<Theme, "system">
 }
 
 type ThemeProviderState = {
@@ -27,6 +29,7 @@ export function ThemeProvider({
   children,
   defaultTheme = "system",
   storageKey = "ayothedoc-ui-theme",
+  forcedTheme,
   ...props
 }: ThemeProviderProps) {
   const [theme, setTheme] = useState<Theme>(defaultTheme)
@@ -34,11 +37,15 @@ export function ThemeProvider({
 
   useEffect(() => {
     setMounted(true)
+    if (forcedTheme) {
+      setTheme(forcedTheme)
+      return
+    }
     const storedTheme = localStorage.getItem(storageKey) as Theme
     if (storedTheme) {
       setTheme(storedTheme)
     }
-  }, [storageKey])
+  }, [storageKey, forcedTheme])
 
   useEffect(() => {
     if (!mounted) return
@@ -60,6 +67,7 @@ export function ThemeProvider({
   const value = {
     theme,
     setTheme: (theme: Theme) => {
+      if (forcedTheme) return
       if (mounted) {
         localStorage.setItem(storageKey, theme)
       }

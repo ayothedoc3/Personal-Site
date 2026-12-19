@@ -26,7 +26,7 @@ export const sites: Record<SiteKey, SiteInfo> = {
   aios: {
     key: "aios",
     name: "AIOS by Ayothedoc",
-    descriptor: "AI Operations Systems for Agencies, Consultants and Service Businesses",
+    descriptor: "Managed AI Employees for Business Owners",
     host: "aios.ayothedoc.com",
     url: "https://aios.ayothedoc.com",
     contactEmail: "aios@ayothedoc.com",

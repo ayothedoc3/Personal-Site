@@ -23,9 +23,9 @@ const META = {
     socialImage: siteSocialImages.healthcare,
   },
   aios: {
-    title: "Managed AI Operations for Agencies & Consultants | AIOS by Ayothedoc",
+    title: "Managed AI Employees for Business Owners | AIOS by Ayothedoc",
     description:
-      "AIOS by Ayothedoc installs and manages connected lead-response and operations workflows for agencies and consultants.",
+      "AIOS by Ayothedoc gives business owners AI employees that arrive hired, trained and managed.",
     keywords:
       "managed AI operations, AI operating system, AIOS, agency automation, workflow automation, lead response automation, client onboarding automation, CRM workflow automation",
     url: sites.aios.url,
@@ -70,7 +70,7 @@ function structuredData(key: SiteKey) {
       ...organizationJsonLd(sites.aios),
       "@type": ["Organization", "ProfessionalService"],
       description:
-        "AI operations and automation for agencies, consultants and service businesses. We install and run an AI Operating System wired into your tools.",
+        "Managed AI employees for business owners. We build them around your business, connect them to your tools and keep them running.",
       areaServed: "Worldwide",
     }
     return {
@@ -82,7 +82,7 @@ function structuredData(key: SiteKey) {
           "@id": `${sites.aios.url}/#service`,
           name: "Managed AI Operations",
           description:
-            "AI operations systems installed and managed for agencies, consultants and service businesses.",
+            "Managed AI employees, built and run for business owners.",
           serviceType: "Managed AI Operations",
           provider: { "@id": organization["@id"] },
           areaServed: "Worldwide",
@@ -171,8 +171,12 @@ html {
 }
         `}</style>
       </head>
-      <body className="antialiased">
-        <ThemeProvider defaultTheme="dark" storageKey="ayothedoc-ui-theme">
+      <body className="antialiased" data-site={siteKey}>
+        <ThemeProvider
+          defaultTheme={siteKey === "aios" ? "light" : "dark"}
+          forcedTheme={siteKey === "aios" ? "light" : undefined}
+          storageKey="ayothedoc-ui-theme"
+        >
           <AttributionCapture />
           {gaMeasurementId ? (
             <Suspense fallback={null}>

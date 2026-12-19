@@ -9,9 +9,9 @@ export async function generateMetadata() {
     return buildMetadata({
       site: "aios",
       path: "/",
-      title: "Managed AI Operations for Agencies | AIOS",
+      title: "Managed AI Employees for Business Owners | AIOS",
       description:
-        "AIOS builds and manages connected lead-response and operations workflows for agencies and consultants, using your tools, rules and approved context.",
+        "AIOS gives business owners AI employees that arrive hired, trained and managed. Every new lead answered in under 60 seconds, live 24 to 36 hours after kickoff.",
     })
   }
   return buildMetadata({

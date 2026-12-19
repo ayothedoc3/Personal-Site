@@ -11,7 +11,7 @@ export async function generateMetadata() {
       path: "/about",
       title: "About AIOS | Managed AI Operations",
       description:
-        "Meet the owner-led practice that builds, monitors and improves AI operations workflows for agencies, consultants and service businesses.",
+        "Meet the owner-led practice that builds, monitors and improves AI operations workflows for business owners.",
     })
   }
   return buildMetadata({

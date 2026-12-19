@@ -86,7 +86,7 @@ export default function About() {
             id="about-subtitle"
             style={{ animationDelay: "0.6s" }}
           >
-            Ayothedoc builds and runs AI operations for small agencies and consultants. The same person who designs
+            Ayothedoc builds and runs AI operations for small businesses. The same person who designs
             your system is the one who runs it, no account managers, no handoffs to someone junior. Owner-led,
             measured against a real baseline, and built to run while you are in client work.
           </p>
@@ -107,7 +107,7 @@ export default function About() {
                 Our <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">Story</span>
               </h2>
               <p className="text-muted-foreground text-lg leading-relaxed mb-6 hover:text-foreground/80 transition-colors duration-300">
-                Small agencies all hit the same wall: the owner becomes the bottleneck. Leads go cold while you are in
+                Small businesses all hit the same wall: the owner becomes the bottleneck. Leads go cold while you are in
                 a client call. Reports get written at 11pm. Follow-ups happen when someone remembers. The work that
                 wins clients keeps losing to the work that keeps the lights on.
               </p>

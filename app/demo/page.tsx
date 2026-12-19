@@ -80,8 +80,8 @@ export default function DemoPage() {
           <section className="mt-16 max-w-3xl mx-auto text-center">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">Get this on your real leads</h2>
             <p className="text-muted-foreground text-lg mb-2 max-w-2xl mx-auto">
-              We build your Lead Engine from real emails you have written, connect your form or inbox and go live in
-              7 days. Every new lead gets a reply in under 60 seconds, or your setup fee back.
+              We build your Lead Engine from real emails you have written, connect your form or inbox and go live 24 to
+              36 hours after kickoff. Every new lead gets a reply in under 60 seconds, or your setup fee back.
             </p>
             <p className="text-sm font-semibold text-lime-400 mb-8">
               From {usd(PLANS[0].monthly)}/month.{" "}

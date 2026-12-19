@@ -13,7 +13,7 @@ export const metadata = buildMetadata({
   path: "/lead-engine",
   title: "Every Lead Answered in 60 Seconds | AIOS",
   description:
-    "A personal reply to every inbound lead in under 60 seconds, in your voice, with your booking link. Live in 7 days, backed by the 60-Second Guarantee.",
+    "A personal reply to every inbound lead in under 60 seconds, in your voice, with your booking link. Live 24 to 36 hours after kickoff, backed by the 60-Second Guarantee.",
   robots: { index: false, follow: false },
 })
 
@@ -25,7 +25,7 @@ const STEPS = [
   },
   {
     n: "02",
-    title: "We build it in 7 days",
+    title: "We build it in 24 to 36 hours",
     body: "We capture your voice from real emails you have sent, connect your form or inbox and test on sample leads you approve.",
   },
   {
@@ -45,7 +45,7 @@ export default function LeadEnginePage() {
           {/* Hero */}
           <section className="text-center max-w-3xl mx-auto">
             <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-lime-400/20 to-emerald-400/20 border border-lime-400/40 text-sm font-semibold tracking-wider text-lime-400 uppercase shadow-lg">
-              For agencies and consultants
+              For business owners
             </span>
             <h1 className="text-4xl md:text-6xl font-bold leading-tight mt-6">
               Your next lead gets a reply in 60 seconds. Not 6 hours.
