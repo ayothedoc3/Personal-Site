@@ -133,7 +133,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-        <meta name="color-scheme" content="dark light" />
+        <meta name="color-scheme" content="light" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://challenges.cloudflare.com" />
@@ -173,8 +173,8 @@ html {
       </head>
       <body className="antialiased" data-site={siteKey}>
         <ThemeProvider
-          defaultTheme={siteKey === "aios" ? "light" : "dark"}
-          forcedTheme={siteKey === "aios" ? "light" : undefined}
+          defaultTheme="light"
+          forcedTheme="light"
           storageKey="ayothedoc-ui-theme"
         >
           <AttributionCapture />

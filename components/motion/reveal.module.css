@@ -1,0 +1,54 @@
+/* Scroll-in motion. Everything is visible and still by default. Animation is
+   added only for visitors who have not asked for reduced motion, and only once
+   the page script has armed it, so nothing depends on JS to show. */
+
+@media (prefers-reduced-motion: no-preference) {
+  .armed .step {
+    opacity: 0;
+  }
+  .live .step {
+    animation: reveal-step-in 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--d, 0s);
+  }
+  .live .tick {
+    animation: reveal-tick-pop 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+    animation-delay: var(--d, 0s);
+  }
+  .armed .line {
+    transform: scaleX(0);
+  }
+  .live .line {
+    transform-origin: left;
+    animation: reveal-line-grow 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--d, 0s);
+  }
+}
+
+@keyframes reveal-step-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes reveal-tick-pop {
+  from {
+    transform: scale(0.4);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes reveal-line-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}

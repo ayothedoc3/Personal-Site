@@ -4,6 +4,7 @@ import { HealthcareContactForm } from "@/components/healthcare/healthcare-contac
 import { HealthcareFooter } from "@/components/healthcare/healthcare-footer"
 import { HealthcareHeader } from "@/components/healthcare/healthcare-header"
 import { Breadcrumbs, Eyebrow } from "@/components/healthcare/ui"
+import { sprintDeliverables } from "@/lib/healthcare-content"
 import { buildMetadata } from "@/lib/seo"
 import { sites } from "@/lib/site-config"
 import { faqPageJsonLd, type FaqEntry } from "@/lib/structured-data"
@@ -15,16 +16,6 @@ export const metadata = buildMetadata({
   description:
     "Turn one healthcare AI use case into a decision-ready pilot plan with workflow, data, safety, evaluation and implementation requirements made explicit.",
 })
-
-const deliverables = [
-  "Intended user, problem and workflow boundary",
-  "Current-state and proposed workflow map",
-  "Data, integration and access requirements",
-  "Human-review, escalation and failure rules",
-  "Risk, privacy and governance questions",
-  "Evaluation and pilot acceptance criteria",
-  "Prioritised pilot roadmap and next decision",
-]
 
 const faqs: FaqEntry[] = [
   {
@@ -125,7 +116,7 @@ export default function HealthcareAiPilotReadinessPage() {
               Seven outputs required for a responsible pilot decision
             </h2>
             <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {deliverables.map((item) => (
+              {sprintDeliverables.map((item) => (
                 <li key={item} className="flex items-start gap-3 rounded-xl border border-border bg-card p-5">
                   <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-teal-600" aria-hidden />
                   <span className="text-sm leading-relaxed">{item}</span>
