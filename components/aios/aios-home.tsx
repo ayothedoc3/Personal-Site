@@ -32,7 +32,17 @@ const HOME_FAQS: FaqEntry[] = [
   },
   {
     question: "What does it cost?",
-    answer: `Plans start at ${usd(PLANS[0].monthly)} a month plus a one-time setup fee, backed by the 60-Second Guarantee. Founding clients pay half the setup fee.`,
+    answer: `Plans start at ${usd(PLANS[0].monthly)} a month plus a one-time setup fee, backed by the 60-Second Guarantee. Founding clients pay half the setup fee. Email replies go live 24 to 36 hours after kickoff.`,
+  },
+  {
+    question: "What counts as a lead?",
+    answer:
+      "A genuine inquiry with a valid email address that reaches us through a form or inbox we connected during setup. Each one gets its first reply within 60 seconds, day or night, and that is what the guarantee measures. Spam and test submissions are not counted.",
+  },
+  {
+    question: "What if I want to cancel?",
+    answer:
+      "Plans have a 3-month minimum, then run month to month. After that you can cancel with 30 days' written notice, and we hand over your prompts, reply templates and an export of your lead data.",
   },
   {
     question: "Do I need to be technical?",
@@ -42,7 +52,7 @@ const HOME_FAQS: FaqEntry[] = [
 
 const LEAD_TEAM: { id: CharacterId; tag: string; tint: string; body: string }[] = [
   { id: "lr", tag: "Starter", tint: "#FFE4D9", body: "Replies to every new lead by email in under 60 seconds, in your voice, with your booking link." },
-  { id: "rp", tag: "Starter", tint: "#FFF0C2", body: "Alerts you the moment a lead arrives, with the reply that went out, and sends a monthly response-time report." },
+  { id: "rp", tag: "Starter", tint: "#FFF0C2", body: "Alerts you the moment a lead arrives, shows the reply that went out, and sends a monthly response-time report." },
   { id: "fr", tag: "Full team", tint: "#DCEAFF", body: "Runs a 5-day follow-up sequence that stops the moment the lead books or texts back." },
   { id: "tr", tag: "Full team", tint: "#E9E0FF", body: "Texts US leads who opt in on your form, so they hear from you on the channel they check first." },
   { id: "cc", tag: "Full team", tint: "#FFE0EC", body: "Logs every lead and every reply to your CRM. HubSpot is built in, others are added during setup." },
@@ -188,7 +198,7 @@ export default function Home() {
                   onClick={() => trackEvent("cta_click", { cta: "home_hero_demo", destination: "/demo" })}
                   className="flex min-h-11 items-center font-semibold text-[#1D1B3A] underline decoration-[#1D1B3A]/30 underline-offset-4 hover:decoration-[#1D1B3A]"
                 >
-                  Watch the live demo
+                  Send a test lead, see the reply
                 </Link>
               </div>
               <p className="text-[15px] text-[#55536E]">{GUARANTEE.short}</p>
@@ -225,7 +235,7 @@ export default function Home() {
             <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-3">
               <div className={`${EYEBROW} text-[#55536E]`}>On your mind</div>
               {[
-                "Did anyone reply to that enquiry from last night?",
+                "Did anyone reply to that inquiry from last night?",
                 "I still haven't followed up on those three quotes.",
                 "I have no idea how fast we answer leads.",
               ].map((worry) => (
@@ -239,10 +249,10 @@ export default function Home() {
               ))}
             </div>
             <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-3">
-              <div className={`${EYEBROW} text-[#B93A1E]`}>Handled by your team</div>
+              <div className={`${EYEBROW} text-[#B93A1E]`}>Handled by your AI team</div>
               {(
                 [
-                  ["Replied to a new enquiry in under 60 seconds", "lr"],
+                  ["Replied to a new inquiry in under 60 seconds", "lr"],
                   ["Followed up with three leads who went quiet", "fr"],
                   ["Sent your monthly response-time report", "rp"],
                 ] as [string, CharacterId][]
@@ -261,8 +271,8 @@ export default function Home() {
           </Animated>
           <p className="text-sm text-[#55536E]">Example activity.</p>
           <p className="max-w-[720px] text-[19px] text-[#55536E]">
-            Most AI employee apps hand you the software and leave the hiring, training and managing to you. We do all
-            three, and we stay on to keep it working.
+            Most AI tools hand you the software and leave the setup, tuning and babysitting to you. We do all of it,
+            and we stay on to keep it working.
           </p>
         </section>
 
@@ -274,8 +284,8 @@ export default function Home() {
                 <div className={`${EYEBROW} text-[#B93A1E]`}>The team we run for you</div>
                 <h2 className={H2}>Find the AI employee for the job.</h2>
                 <p className="text-[19px] text-[#55536E]">
-                  One team, one invoice. Most clients start with the lead roles, which go live 24 to 36 hours after
-                  kickoff, then add the employees their business needs.
+                  One team, one invoice. Start with the lead roles, which go live 24 to 36 hours after kickoff, then
+                  add employees as your business needs them.
                 </p>
               </div>
               <div className="flex gap-3">
@@ -354,7 +364,7 @@ export default function Home() {
         <section id="day" className={`${WRAP} flex scroll-mt-20 flex-col gap-10 pt-24`}>
           <div className="flex max-w-[720px] flex-col gap-3.5">
             <div className={`${EYEBROW} text-[#B93A1E]`}>A day on shift</div>
-            <h2 className={H2}>What your team does while you work.</h2>
+            <h2 className={H2}>What your team does while you sleep.</h2>
           </div>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-5">
             <Animated className="flex flex-col gap-4 rounded-[26px] bg-[#FFE4D9] p-[30px]">
@@ -362,7 +372,7 @@ export default function Home() {
                 <div className={`${EYEBROW} text-[#55536E]`}>11:42 pm</div>
                 <AiosCharacter id="lr" decorative className="-mb-2 -mr-1.5 -mt-2.5 h-auto w-[92px] flex-none" />
               </div>
-              <h3 className="text-[25px] font-semibold leading-[1.15]">A new enquiry comes in.</h3>
+              <h3 className="text-[25px] font-semibold leading-[1.15]">A new inquiry comes in.</h3>
               <p className="text-[#55536E]">
                 Lead Responder replies in your voice, with your booking link, before the lead has moved on.
               </p>
@@ -454,7 +464,7 @@ export default function Home() {
 
         {/* Comparison */}
         <section className={`${WRAP} flex flex-col gap-8 pb-24`}>
-          <h2 className={`${H2} max-w-[760px]`}>An app gives you AI employees. We give you a managed team.</h2>
+          <h2 className={`${H2} max-w-[760px]`}>An app hands you AI employees. We hand you a managed team.</h2>
           <div className="overflow-x-auto">
             <table className="w-full min-w-[640px] border-separate border-spacing-0 overflow-hidden rounded-[20px] border border-[#EADFD3] bg-white text-left">
               <thead>
