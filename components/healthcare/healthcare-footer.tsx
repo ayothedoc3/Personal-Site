@@ -1,5 +1,4 @@
 import Link from "next/link"
-import { Plus } from "lucide-react"
 
 const solutions = [
   { href: "/solutions/healthcare-ai-consulting", label: "AI Readiness and Strategy" },
@@ -51,12 +50,7 @@ export function HealthcareFooter() {
       <div className="mx-auto max-w-6xl px-6 py-14 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
           <div className="lg:col-span-1">
-            <div className="flex items-center gap-2.5">
-              <span className="grid h-8 w-8 place-items-center rounded-md bg-teal-600 text-white">
-                <Plus className="h-5 w-5" aria-hidden />
-              </span>
-              <span className="text-lg font-semibold tracking-tight text-foreground">Ayothedoc</span>
-            </div>
+            <div className="text-[22px] font-bold tracking-tight text-foreground">Ayothedoc</div>
             <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
               Healthcare AI Design &amp; Implementation
             </p>

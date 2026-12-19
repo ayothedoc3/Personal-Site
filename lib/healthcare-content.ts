@@ -217,3 +217,14 @@ export const primaryCta = {
   label: "Start with the Pilot Readiness Sprint",
   href: "/healthcare-ai-pilot-readiness",
 }
+
+// The seven outputs of the Pilot Readiness Sprint decision pack.
+export const sprintDeliverables = [
+  "Intended user, problem and workflow boundary",
+  "Current-state and proposed workflow map",
+  "Data, integration and access requirements",
+  "Human-review, escalation and failure rules",
+  "Risk, privacy and governance questions",
+  "Evaluation and pilot acceptance criteria",
+  "Prioritised pilot roadmap and next decision",
+]

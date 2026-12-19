@@ -271,11 +271,11 @@
   }
 }
 
-/* AIOS site theme. aios.ayothedoc.com is always light and pastel. The tokens
-   below re-point the shared theme variables, and the old lime and emerald
-   accents, to the AIOS palette, so every AIOS page picks up the new look
-   without touching its markup. The healthcare site is not affected. */
-body[data-site="aios"] {
+/* Site theme. Both sites are always light and pastel. The tokens below
+   re-point the shared theme variables, and the old lime, emerald and teal
+   accents, to the shared palette, so every page picks up the look without
+   touching its markup. */
+body[data-site] {
   color-scheme: light;
   --background: #fffbf5;
   --foreground: #1d1b3a;
