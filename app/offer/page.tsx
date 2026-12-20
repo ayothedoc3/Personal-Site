@@ -3,7 +3,7 @@ import { ArrowRight, CheckCircle2, Clock, ShieldCheck, XCircle } from "lucide-re
 
 import { SiteHeader } from "@/components/site-header"
 import { TrackedLink } from "@/components/tracked-link"
-import { FOUNDING_SPOTS, GUARANTEE, PLANS, TERMS_SUMMARY, usd } from "@/lib/aios-offer"
+import { FOUNDING_SPOTS, GUARANTEE, PLANS, START, TERMS_SUMMARY, usd } from "@/lib/aios-offer"
 import { buildMetadata } from "@/lib/seo"
 import { faqPageJsonLd, type FaqEntry } from "@/lib/structured-data"
 
@@ -172,6 +172,44 @@ export default function OfferPage() {
               </span>
             ))}
           </div>
+
+          <section id="start" className="mt-16 scroll-mt-24 rounded-3xl border border-border/60 bg-card/50 p-8 md:p-12">
+            <div className="mx-auto max-w-4xl">
+              <h2 className="text-2xl font-bold md:text-3xl">Not ready for a plan? Start with {START.days} days.</h2>
+              <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+                One AI employee on one form, so you can see the replies going out before you commit to a team.
+              </p>
+              <h3 className="mt-8 font-semibold">What the {START.days} days cover</h3>
+              <ul className="mt-3 space-y-2 text-muted-foreground">
+                {START.covers.map((item) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-emerald-400" aria-hidden />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-8 text-3xl font-bold">
+                {usd(START.price)} <span className="text-base font-medium text-muted-foreground">one payment, no minimum term</span>
+              </p>
+              <div className="mt-8 grid gap-6 md:grid-cols-2">
+                <div>
+                  <h3 className="font-semibold">If you continue</h3>
+                  <p className="mt-2 text-muted-foreground">{START.ifYouContinue}</p>
+                </div>
+                <div>
+                  <h3 className="font-semibold">If you don&apos;t</h3>
+                  <p className="mt-2 text-muted-foreground">{START.ifYouDont}</p>
+                </div>
+              </div>
+              <TrackedLink
+                href="/contact"
+                eventParams={{ site: "aios", cta: "offer_start", destination: "/contact" }}
+                className="mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-lime-400 to-emerald-400 px-8 py-3 font-bold text-gray-900 transition hover:scale-105"
+              >
+                Book a fit call <ArrowRight className="h-4 w-4" aria-hidden />
+              </TrackedLink>
+            </div>
+          </section>
 
           <section className="mt-16 rounded-3xl border border-lime-400/30 bg-gradient-to-br from-lime-400/10 to-emerald-400/5 p-8 md:p-12">
             <div className="mx-auto flex max-w-4xl flex-col gap-6 md:flex-row md:items-start">

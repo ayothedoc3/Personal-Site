@@ -7,7 +7,7 @@ import { AiosCharacter, AiosCharacterDefs, type CharacterId } from "@/components
 import { trackEvent } from "@/lib/analytics"
 import { testimonials } from "@/data/testimonials"
 import { faqPageJsonLd, type FaqEntry } from "@/lib/structured-data"
-import { FOUNDING_SPOTS, GUARANTEE, PLANS, TERMS_SUMMARY, usd } from "@/lib/aios-offer"
+import { FOUNDING_SPOTS, GUARANTEE, PLANS, START, TERMS_SUMMARY, usd } from "@/lib/aios-offer"
 import styles from "./aios-home.module.css"
 
 const HOME_FAQS: FaqEntry[] = [
@@ -32,7 +32,7 @@ const HOME_FAQS: FaqEntry[] = [
   },
   {
     question: "What does it cost?",
-    answer: `Plans start at ${usd(PLANS[0].monthly)} a month plus a one-time setup fee, backed by the 60-Second Guarantee. Founding clients pay half the setup fee. Email replies go live 24 to 36 hours after kickoff.`,
+    answer: `Plans start at ${usd(PLANS[0].monthly)} a month plus a one-time setup fee, backed by the 60-Second Guarantee. Founding clients pay half the setup fee in return for a short case study. Email replies go live 24 to 36 hours after kickoff.`,
   },
   {
     question: "What counts as a lead?",
@@ -209,7 +209,7 @@ export default function Home() {
             <div className="flex min-w-0 flex-[1_1_400px] flex-col gap-6 pb-16">
               <div className={`${EYEBROW} text-[#B93A1E]`}>Managed AI employees for business owners</div>
               <h1 className="text-[clamp(38px,4.6vw,60px)] font-bold leading-[1.04] tracking-[-0.03em]">
-                Every lead answered in under 60 seconds.
+                Your AI employee answers every lead in under 60 seconds.
               </h1>
               <p className="max-w-[540px] text-xl text-[#55536E]">
                 We build your AI employees, connect them to the tools you already use, and keep them running. You never
@@ -534,7 +534,8 @@ export default function Home() {
             <div className="flex max-w-[720px] flex-col gap-3.5">
               <h2 className={H2}>One team. Pick its size.</h2>
               <p className="text-[19px] text-[#55536E]">
-                Founding clients pay half the setup fee. {FOUNDING_SPOTS} founding spots.
+                Founding clients pay half the setup fee in return for a short case study with their real numbers.{" "}
+                {FOUNDING_SPOTS} founding spots.
               </p>
             </div>
             <div className="grid grid-cols-[repeat(auto-fit,minmax(320px,1fr))] items-start gap-6">
@@ -578,6 +579,17 @@ export default function Home() {
                 )
               })}
             </div>
+
+            <p className="py-2 text-center text-lg text-[#55536E]">
+              Not ready for a plan?{" "}
+              <Link
+                href="/offer#start"
+                onClick={() => trackEvent("cta_click", { cta: "home_pricing_start", destination: "/offer#start" })}
+                className="font-semibold text-[#B93A1E] underline underline-offset-4"
+              >
+                {START.line}
+              </Link>
+            </p>
 
             <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 rounded-3xl border border-dashed border-[#9DB4DA] bg-white px-[34px] py-7">
               <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-1.5">
