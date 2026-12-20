@@ -59,6 +59,23 @@ export const GUARANTEE = {
   body: "During your first 30 live days, every genuine inquiry that reaches us through a form or inbox we connected gets its first reply within 60 seconds, day or night. If one doesn't, we refund your full setup fee. You keep the system running while we fix it.",
 }
 
+// The 30-day start: the first 30 days of the Starter team on one form, with no
+// minimum term. Not a third plan. Terms mirror app/refund/page.tsx.
+export const START = {
+  days: 30,
+  price: 750,
+  line: "Put one employee on one form for 30 days for $750, credited toward setup.",
+  covers: [
+    "Email replies to one form, in your voice, with your booking link",
+    "One lead source",
+    "Email only: no texts, no follow-up sequence, no CRM logging",
+    "The 60-Second Guarantee: if a genuine inquiry waits longer than 60 seconds for its first reply, we refund the $750",
+  ],
+  ifYouContinue:
+    "The $750 is credited toward your setup fee and you move to the Starter team at $750 a month. The 3-month minimum starts when the plan starts. The credit cannot be combined with the founding-client setup rate; whichever saves you more applies.",
+  ifYouDont: "Nothing further is owed, and you keep your prompts, reply templates and lead data.",
+}
+
 export const TERMS_SUMMARY = [
   "Prices in USD, invoiced monthly",
   "3-month minimum, then month to month",
