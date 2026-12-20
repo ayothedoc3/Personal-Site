@@ -32,7 +32,7 @@ const HOME_FAQS: FaqEntry[] = [
   },
   {
     question: "What does it cost?",
-    answer: `Plans start at ${usd(PLANS[0].monthly)} a month plus a one-time setup fee, backed by the 60-Second Guarantee. Founding clients pay half the setup fee. Email replies go live 24 to 36 hours after kickoff.`,
+    answer: `Plans start at ${usd(PLANS[0].monthly)} a month plus a one-time setup fee, backed by the 60-Second Guarantee. Founding clients pay half the setup fee in return for a short case study. Email replies go live 24 to 36 hours after kickoff.`,
   },
   {
     question: "What counts as a lead?",
@@ -534,7 +534,8 @@ export default function Home() {
             <div className="flex max-w-[720px] flex-col gap-3.5">
               <h2 className={H2}>One team. Pick its size.</h2>
               <p className="text-[19px] text-[#55536E]">
-                Founding clients pay half the setup fee. {FOUNDING_SPOTS} founding spots.
+                Founding clients pay half the setup fee in return for a short case study with their real numbers.{" "}
+                {FOUNDING_SPOTS} founding spots.
               </p>
             </div>
             <div className="grid grid-cols-[repeat(auto-fit,minmax(320px,1fr))] items-start gap-6">
