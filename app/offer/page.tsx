@@ -3,7 +3,7 @@ import { ArrowRight, CheckCircle2, Clock, ShieldCheck, XCircle } from "lucide-re
 
 import { SiteHeader } from "@/components/site-header"
 import { TrackedLink } from "@/components/tracked-link"
-import { FOUNDING_SPOTS, GUARANTEE, PLANS, START, TERMS_SUMMARY, usd } from "@/lib/aios-offer"
+import { ADD_ON, GUARANTEE, PLANS, START, TERMS_SUMMARY, usd } from "@/lib/aios-offer"
 import { buildMetadata } from "@/lib/seo"
 import { faqPageJsonLd, type FaqEntry } from "@/lib/structured-data"
 
@@ -12,7 +12,7 @@ export const metadata = buildMetadata({
   path: "/offer",
   title: "Pricing: Managed AI Employees | AIOS",
   description:
-    "Every inbound lead gets a personal reply in under 60 seconds, in your voice, with your booking link. From $750/month. Backed by the 60-Second Guarantee.",
+    "Every inbound lead gets a personal reply in under 60 seconds, in your voice, with your booking link. Start for $750, covering setup and your first 30 days. Backed by the 60-Second Guarantee.",
 })
 
 const steps = [
@@ -74,11 +74,11 @@ const faqs: FaqEntry[] = [
   {
     question: "Is there a contract?",
     answer:
-      "There's a 3-month minimum so we can tune the voice and prove the numbers, then it's month to month. Cancel with 30 days' notice and you keep your prompts, reply templates and lead data.",
+      "No commitment for the first 30 days. If you stay, your plan has a 3-month minimum from day 31 so we can tune the voice and prove the numbers, then it's month to month. Cancel with 30 days' notice and you keep your prompts, reply templates and lead data.",
   },
   {
-    question: "What is the founding-client rate?",
-    answer: `The first ${FOUNDING_SPOTS} clients pay half the setup fee. In return, you agree to a short case study with your real response-time and booking numbers after 60 days.`,
+    question: "Can I add more AI employees later?",
+    answer: ADD_ON.line,
   },
 ]
 
@@ -133,10 +133,7 @@ export default function OfferPage() {
                   <span className="pb-1.5 text-muted-foreground">/month</span>
                 </div>
                 <div className="mt-2 text-sm text-muted-foreground">
-                  + {usd(plan.setup)} one-time setup{" "}
-                  <span className="font-semibold text-lime-400">
-                    ({usd(plan.foundingSetup)} for founding clients)
-                  </span>
+                  + {usd(plan.setup)} setup, which covers your first {START.days} days
                 </div>
 
                 <ul className="mt-8 flex-1 space-y-3">
@@ -175,11 +172,11 @@ export default function OfferPage() {
 
           <section id="start" className="mt-16 scroll-mt-24 rounded-3xl border border-border/60 bg-card/50 p-8 md:p-12">
             <div className="mx-auto max-w-4xl">
-              <h2 className="text-2xl font-bold md:text-3xl">Not ready for a plan? Start with {START.days} days.</h2>
+              <h2 className="text-2xl font-bold md:text-3xl">Every plan starts with {START.days} days.</h2>
               <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-                One AI employee on one form, so you can see the replies going out before you commit to a team.
+                See the replies going out before you commit. The Starter team is {usd(PLANS[0].setup)} to start.
               </p>
-              <h3 className="mt-8 font-semibold">What the {START.days} days cover</h3>
+              <h3 className="mt-8 font-semibold">How the first {START.days} days work</h3>
               <ul className="mt-3 space-y-2 text-muted-foreground">
                 {START.covers.map((item) => (
                   <li key={item} className="flex items-start gap-2">
@@ -188,9 +185,6 @@ export default function OfferPage() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-8 text-3xl font-bold">
-                {usd(START.price)} <span className="text-base font-medium text-muted-foreground">one payment, no minimum term</span>
-              </p>
               <div className="mt-8 grid gap-6 md:grid-cols-2">
                 <div>
                   <h3 className="font-semibold">If you continue</h3>
@@ -231,16 +225,12 @@ export default function OfferPage() {
           <section className="mt-16 rounded-3xl border border-border/60 bg-card/50 p-8 md:p-12">
             <div className="mx-auto max-w-4xl">
               <div className="text-xs font-semibold uppercase tracking-[0.2em] text-lime-400">
-                Founding-client rate
+                Grow the team
               </div>
               <h2 className="mt-3 text-2xl font-bold md:text-3xl">
-                Half-price setup for the first {FOUNDING_SPOTS} clients
+                Add an AI employee for {usd(ADD_ON.monthly)} a month
               </h2>
-              <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-                We are opening AIOS to a small group of US businesses first. Founding clients pay 50% of the
-                setup fee. In return, after 60 days you share your real response-time and booking numbers in a short
-                case study. Same system, same guarantee.
-              </p>
+              <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{ADD_ON.line}</p>
             </div>
           </section>
 

@@ -7,7 +7,7 @@ import { AiosCharacter, AiosCharacterDefs, type CharacterId } from "@/components
 import { trackEvent } from "@/lib/analytics"
 import { testimonials } from "@/data/testimonials"
 import { faqPageJsonLd, type FaqEntry } from "@/lib/structured-data"
-import { FOUNDING_SPOTS, GUARANTEE, PLANS, START, TERMS_SUMMARY, usd } from "@/lib/aios-offer"
+import { ADD_ON, GUARANTEE, PLANS, START, TERMS_SUMMARY, usd } from "@/lib/aios-offer"
 import styles from "./aios-home.module.css"
 
 const HOME_FAQS: FaqEntry[] = [
@@ -32,7 +32,7 @@ const HOME_FAQS: FaqEntry[] = [
   },
   {
     question: "What does it cost?",
-    answer: `Plans start at ${usd(PLANS[0].monthly)} a month plus a one-time setup fee, backed by the 60-Second Guarantee. Founding clients pay half the setup fee in return for a short case study. Email replies go live 24 to 36 hours after kickoff.`,
+    answer: `The Starter team is ${usd(PLANS[0].setup)} to start. That covers setup and your first ${START.days} days, backed by the 60-Second Guarantee. If you stay, it's ${usd(PLANS[0].monthly)} a month from day ${START.days + 1}. Email replies go live 24 to 36 hours after kickoff.`,
   },
   {
     question: "What counts as a lead?",
@@ -534,8 +534,7 @@ export default function Home() {
             <div className="flex max-w-[720px] flex-col gap-3.5">
               <h2 className={H2}>One team. Pick its size.</h2>
               <p className="text-[19px] text-[#55536E]">
-                Founding clients pay half the setup fee in return for a short case study with their real numbers.{" "}
-                {FOUNDING_SPOTS} founding spots.
+                {START.line}
               </p>
             </div>
             <div className="grid grid-cols-[repeat(auto-fit,minmax(320px,1fr))] items-start gap-6">
@@ -561,7 +560,7 @@ export default function Home() {
                       <span className={muted}> / month</span>
                     </div>
                     <p className={`text-[15px] ${muted}`}>
-                      {usd(plan.setup)} setup. Founding clients: {usd(plan.foundingSetup)}.
+                      {usd(plan.setup)} setup, which covers your first {START.days} days.
                     </p>
                     <ul className="flex list-disc flex-col gap-2 pl-5">
                       {plan.features.map((feature) => (
@@ -580,24 +579,10 @@ export default function Home() {
               })}
             </div>
 
-            <p className="py-2 text-center text-lg text-[#55536E]">
-              Not ready for a plan?{" "}
-              <Link
-                href="/offer#start"
-                onClick={() => trackEvent("cta_click", { cta: "home_pricing_start", destination: "/offer#start" })}
-                className="font-semibold text-[#B93A1E] underline underline-offset-4"
-              >
-                {START.line}
-              </Link>
-            </p>
-
             <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 rounded-3xl border border-dashed border-[#9DB4DA] bg-white px-[34px] py-7">
               <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-1.5">
                 <h3 className="text-2xl font-semibold">Add an employee</h3>
-                <p className="text-[#55536E]">
-                  Any role from the list can join your team or be your first hire. Same team, same invoice. We quote
-                  each one on your fit call, once we know the job.
-                </p>
+                <p className="text-[#55536E]">{ADD_ON.line}</p>
               </div>
               <Link
                 href="/#roles"

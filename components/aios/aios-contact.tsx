@@ -19,7 +19,7 @@ const CONTACT_FAQS: FaqEntry[] = [
   },
   {
     question: "What does it cost?",
-    answer: `The Starter team is ${usd(PLANS[0].monthly)}/month plus ${usd(PLANS[0].setup)} setup. The Full team is ${usd(PLANS[1].monthly)}/month plus ${usd(PLANS[1].setup)} setup. Founding clients pay half the setup fee.`,
+    answer: `The Starter team is ${usd(PLANS[0].setup)} setup, then ${usd(PLANS[0].monthly)}/month. The Full team is ${usd(PLANS[1].setup)} setup, then ${usd(PLANS[1].monthly)}/month. Setup covers your first 30 days, and the monthly fee starts on day 31.`,
   },
   {
     question: "Does this replace my team?",

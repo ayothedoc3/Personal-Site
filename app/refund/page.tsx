@@ -44,33 +44,25 @@ export default function RefundPage() {
               <li>Claim within 45 days of go-live by emailing us. We share the delivery log for every lead.</li>
             </ul>
 
-            <h2>The 30-day start</h2>
+            <h2>Your first 30 days</h2>
             <p>
-              The 30-day start is a single payment of $750 for one AI employee replying by email to leads from one
-              form for 30 days. It does not include text replies, follow-up sequences or CRM logging, and it has no
-              minimum term.
+              Every plan starts with 30 live days covered by the setup fee. No monthly fee is charged for those 30
+              days, and there is no commitment until day 30.
             </p>
             <ul>
+              <li>The 60-Second Guarantee applies during the 30 days on the terms above.</li>
               <li>
-                The 60-Second Guarantee applies during the 30 days on the terms above, except that the refund is the
-                $750 payment, since there is no setup fee.
+                If you continue, your monthly plan starts on day 31 and its 3-month minimum runs from that date.
               </li>
               <li>
-                If you continue to a plan, the $750 is credited toward that plan&apos;s setup fee and the plan&apos;s
-                3-month minimum starts when the plan starts.
-              </li>
-              <li>
-                The credit cannot be combined with the founding-client setup rate. Whichever saves you more applies.
-              </li>
-              <li>
-                If you do not continue, nothing further is owed. We hand over your prompts, reply templates and an
-                export of your lead data.
+                If you tell us before day 30 that you are not continuing, nothing further is owed. We hand over your
+                prompts, reply templates and an export of your lead data.
               </li>
             </ul>
 
             <h2>Monthly plans</h2>
             <p>
-              Monthly fees are billed in advance in US dollars. Plans have a 3-month minimum term, then continue month
+              Monthly fees are billed in advance in US dollars from day 31. Plans have a 3-month minimum term, then continue month
               to month. After the minimum term, cancel with 30 days&apos; written notice. The current month is not
               refunded once it has started. When you cancel, we hand over your prompts, reply templates and an export
               of your lead data.
