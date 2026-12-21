@@ -128,6 +128,7 @@ function structuredData(key: SiteKey) {
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID
   const siteKey = await getSiteKey()
+  const iconBase = siteKey === "aios" ? "/aios" : ""
 
   return (
     <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
@@ -138,9 +139,9 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://challenges.cloudflare.com" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="icon" href={`${iconBase}/favicon.ico`} sizes="any" />
+        <link rel="icon" href={`${iconBase}/favicon.svg`} type="image/svg+xml" />
+        <link rel="apple-touch-icon" href={`${iconBase}/apple-touch-icon.png`} />
 
         {gaMeasurementId ? (
           <>
