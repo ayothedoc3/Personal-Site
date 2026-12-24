@@ -205,17 +205,17 @@ export default function Home() {
       <main id="main-content" tabIndex={-1} className="outline-none">
         {/* Hero. Pulled up under the sticky header so the gradient sits behind it. */}
         <section className="-mt-[69px] bg-[linear-gradient(120deg,#FFE9DC_0%,#FFF1D6_38%,#EFE6FF_72%,#DDEBFF_100%)] pt-[69px]">
-          <div className={`${WRAP} flex flex-wrap items-end gap-x-10 gap-y-4 pt-12`}>
-            <div className="flex min-w-0 flex-[1_1_400px] flex-col gap-6 pb-16">
+          <div className={`${WRAP} flex flex-col items-center pt-9`}>
+            <div className="flex min-w-0 max-w-[960px] flex-col items-center gap-5 text-center">
               <div className={`${EYEBROW} text-[#B93A1E]`}>Managed AI employees for business owners</div>
-              <h1 className="text-[clamp(38px,4.6vw,60px)] font-bold leading-[1.04] tracking-[-0.03em]">
+              <h1 className="text-[clamp(36px,4.6vw,56px)] font-bold leading-[1.04] tracking-[-0.03em] text-balance">
                 Your AI employee answers every lead in under 60 seconds.
               </h1>
-              <p className="max-w-[540px] text-xl text-[#55536E]">
+              <p className="max-w-[640px] text-lg text-[#55536E] sm:text-xl">
                 We build your AI employees, connect them to the tools you already use, and keep them running. You never
                 open a prompt box.
               </p>
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+              <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
                 <FitCallButton cta="home_hero_start" />
                 <Link
                   href="/demo"
@@ -228,7 +228,7 @@ export default function Home() {
               <p className="text-[15px] text-[#55536E]">Guaranteed for your first 30 live days, or your setup fee back.</p>
             </div>
 
-            <div className="flex min-w-0 flex-[1.5_1_520px] items-end justify-center">
+            <div className="mt-5 flex w-full max-w-[860px] items-end justify-center">
               {LEAD_TEAM.map((member, i) => (
                 <AiosCharacter
                   key={member.id}
