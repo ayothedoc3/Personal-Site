@@ -22,13 +22,13 @@ const production = [
 
 export default function DeidentifyPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-[#FFFBF5] text-[#1D1B3A]">
       <HealthcareHeader />
 
       <main id="main-content" tabIndex={-1}>
 
-      <section className="border-b border-border">
-        <div className="mx-auto max-w-6xl px-6 py-14 lg:px-8 lg:py-16">
+      <section className="hc-band">
+        <div className="mx-auto max-w-[1208px] px-6 py-14 lg:py-16">
           <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "De-identify" }]} />
           <PageHero
             eyebrow="On-device demo"
@@ -38,19 +38,19 @@ export default function DeidentifyPage() {
         </div>
       </section>
 
-      <section className="border-b border-border">
-        <div className="mx-auto max-w-6xl px-6 py-12 lg:px-8">
+      <section className="hc-row">
+        <div className="mx-auto max-w-[1208px] px-6 py-12">
           <DeidentifyClient />
         </div>
       </section>
 
-      <section className="border-b border-border bg-muted/30">
-        <div className="mx-auto max-w-6xl px-6 py-14 lg:px-8">
+      <section className="hc-row hc-tint">
+        <div className="mx-auto max-w-[1208px] px-6 py-14">
           <div className="grid gap-10 lg:grid-cols-2">
             <div>
               <Eyebrow>How this demo works</Eyebrow>
-              <h2 className="mt-4 text-2xl font-semibold tracking-tight">Processing stays on the device</h2>
-              <p className="mt-4 text-muted-foreground leading-relaxed">
+              <h2 className="mt-4 text-2xl font-bold tracking-tight">Processing stays on the device</h2>
+              <p className="mt-4 text-[#55536E] leading-relaxed">
                 A pattern layer runs instantly and locally on the text you paste, catching structured identifiers
                 like SSNs, dates, and phone numbers with no API call and no server round-trip. You can optionally
                 enable an in-browser AI model (a one-time download) to catch names it misses by context. Either way,
@@ -59,10 +59,10 @@ export default function DeidentifyPage() {
             </div>
             <div>
               <Eyebrow>In a real engagement</Eyebrow>
-              <h2 className="mt-4 text-2xl font-semibold tracking-tight">What we implement for clients</h2>
+              <h2 className="mt-4 text-2xl font-bold tracking-tight">What we implement for clients</h2>
               <ul className="mt-4 space-y-2.5">
                 {production.map((p) => (
-                  <li key={p} className="flex items-start gap-3 text-sm text-muted-foreground leading-relaxed">
+                  <li key={p} className="flex items-start gap-3 text-sm text-[#55536E] leading-relaxed">
                     <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-600" aria-hidden />
                     {p}
                   </li>

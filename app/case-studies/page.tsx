@@ -18,13 +18,13 @@ export default function CaseStudiesIndex() {
   const studies = verifiedCaseStudies()
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-[#FFFBF5] text-[#1D1B3A]">
       <HealthcareHeader />
 
       <main id="main-content" tabIndex={-1}>
 
-      <section className="border-b border-border">
-        <div className="mx-auto max-w-6xl px-6 py-16 lg:px-8 lg:py-20">
+      <section className="hc-band">
+        <div className="mx-auto max-w-[1208px] px-6 py-16 lg:py-20">
           <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Case Studies" }]} />
           <PageHero
             eyebrow="Case studies"
@@ -34,19 +34,19 @@ export default function CaseStudiesIndex() {
         </div>
       </section>
 
-      <section className="border-b border-border">
-        <div className="mx-auto max-w-6xl px-6 py-16 lg:px-8">
+      <section className="hc-row">
+        <div className="mx-auto max-w-[1208px] px-6 py-16">
           {studies.length > 0 ? (
             <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {studies.map((c) => (
                 <Link
                   key={c.slug}
                   href={`/case-studies/${c.slug}`}
-                  className="group rounded-xl border border-border bg-card p-6 hover:border-teal-500/60 transition-colors"
+                  className="group rounded-2xl border border-[#EADFD3] bg-white p-6 hover:border-teal-500/60 transition-colors"
                 >
                   <StatusLabel>{c.status}</StatusLabel>
                   <h2 className="mt-4 font-medium text-foreground">{c.name}</h2>
-                  <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{c.summary}</p>
+                  <p className="mt-2 text-sm text-[#55536E] leading-relaxed">{c.summary}</p>
                   <span className="mt-4 inline-flex items-center gap-1 text-sm text-teal-700 dark:text-teal-400">
                     Read <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" aria-hidden />
                   </span>
@@ -54,9 +54,9 @@ export default function CaseStudiesIndex() {
               ))}
             </div>
           ) : (
-            <div className="rounded-2xl border border-border bg-card p-10 text-center">
+            <div className="rounded-3xl border border-[#EADFD3] bg-white p-10 text-center">
               <h2 className="text-lg font-medium text-foreground">Case studies are being prepared</h2>
-              <p className="mx-auto mt-3 max-w-xl text-sm text-muted-foreground leading-relaxed">
+              <p className="mx-auto mt-3 max-w-xl text-sm text-[#55536E] leading-relaxed">
                 We are finalising accurately labelled write-ups of recent work. If you would like to discuss relevant
                 experience for your project, get in touch and we will share what is appropriate.
               </p>
