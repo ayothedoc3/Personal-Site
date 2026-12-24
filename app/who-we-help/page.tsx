@@ -16,13 +16,13 @@ export const metadata = buildMetadata({
 
 export default function WhoWeHelpIndex() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-[#FFFBF5] text-[#1D1B3A]">
       <HealthcareHeader />
 
       <main id="main-content" tabIndex={-1}>
 
-      <section className="border-b border-border">
-        <div className="mx-auto max-w-6xl px-6 py-16 lg:px-8 lg:py-20">
+      <section className="hc-band">
+        <div className="mx-auto max-w-[1208px] px-6 py-16 lg:py-20">
           <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Who We Help" }]} />
           <PageHero
             eyebrow="Who we help"
@@ -32,21 +32,21 @@ export default function WhoWeHelpIndex() {
         </div>
       </section>
 
-      <section className="border-b border-border">
-        <div className="mx-auto max-w-6xl px-6 py-16 lg:px-8">
+      <section className="hc-row">
+        <div className="mx-auto max-w-[1208px] px-6 py-16">
           <div className="grid gap-5 sm:grid-cols-2">
             {audiences.map((a) => (
               <Link
                 key={a.slug}
                 href={`/who-we-help/${a.slug}`}
-                className="group rounded-xl border border-border bg-card p-7 hover:border-teal-500/60 transition-colors"
+                className="group rounded-2xl border border-[#EADFD3] bg-white p-7 hover:border-teal-500/60 transition-colors"
               >
                 <div className="flex items-start justify-between gap-4">
                   <a.icon className="h-7 w-7 text-teal-700 dark:text-teal-400" aria-hidden />
-                  <ArrowRight className="h-5 w-5 text-muted-foreground group-hover:translate-x-0.5 group-hover:text-foreground transition-all" aria-hidden />
+                  <ArrowRight className="h-5 w-5 text-[#55536E] group-hover:translate-x-0.5 group-hover:text-foreground transition-all" aria-hidden />
                 </div>
                 <h2 className="mt-4 text-lg font-medium text-foreground">{a.title}</h2>
-                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{a.blurb}</p>
+                <p className="mt-2 text-sm text-[#55536E] leading-relaxed">{a.blurb}</p>
               </Link>
             ))}
           </div>

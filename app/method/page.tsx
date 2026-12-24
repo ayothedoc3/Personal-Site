@@ -14,13 +14,13 @@ export const metadata = buildMetadata({
 
 export default function MethodPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-[#FFFBF5] text-[#1D1B3A]">
       <HealthcareHeader />
 
       <main id="main-content" tabIndex={-1}>
 
-      <section className="border-b border-border">
-        <div className="mx-auto max-w-6xl px-6 py-16 lg:px-8 lg:py-20">
+      <section className="hc-band">
+        <div className="mx-auto max-w-[1208px] px-6 py-16 lg:py-20">
           <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Method" }]} />
           <PageHero
             eyebrow="Method"
@@ -30,23 +30,23 @@ export default function MethodPage() {
         </div>
       </section>
 
-      <section className="border-b border-border">
-        <div className="mx-auto max-w-6xl px-6 py-16 lg:px-8">
+      <section className="hc-row">
+        <div className="mx-auto max-w-[1208px] px-6 py-16">
           <ol className="space-y-6">
             {methodSteps.map((s) => (
-              <li key={s.n} className="rounded-2xl border border-border bg-card p-7">
+              <li key={s.n} className="rounded-3xl border border-[#EADFD3] bg-white p-7">
                 <div className="flex items-center gap-4">
                   <span className="grid h-11 w-11 place-items-center rounded-full bg-teal-600 text-sm font-semibold text-white">
                     {s.n}
                   </span>
                   <div className="flex items-center gap-2.5">
                     <s.icon className="h-5 w-5 text-teal-700 dark:text-teal-400" aria-hidden />
-                    <h2 className="text-xl font-semibold tracking-tight">{s.title}</h2>
+                    <h2 className="text-xl font-bold tracking-tight">{s.title}</h2>
                   </div>
                 </div>
                 <ul className="mt-5 grid gap-2.5 sm:grid-cols-2 lg:pl-15">
                   {s.points.map((p) => (
-                    <li key={p} className="flex items-start gap-3 text-sm text-muted-foreground">
+                    <li key={p} className="flex items-start gap-3 text-sm text-[#55536E]">
                       <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-600" aria-hidden />
                       {p}
                     </li>

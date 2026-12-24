@@ -26,13 +26,13 @@ const engagementFormats = [
 
 export default function SolutionsIndex() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-[#FFFBF5] text-[#1D1B3A]">
       <HealthcareHeader />
 
       <main id="main-content" tabIndex={-1}>
 
-      <section className="border-b border-border">
-        <div className="mx-auto max-w-6xl px-6 py-16 lg:px-8 lg:py-20">
+      <section className="hc-band">
+        <div className="mx-auto max-w-[1208px] px-6 py-16 lg:py-20">
           <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Solutions" }]} />
           <PageHero
             eyebrow="Healthcare AI services"
@@ -42,24 +42,24 @@ export default function SolutionsIndex() {
         </div>
       </section>
 
-      <section className="border-b border-border">
-        <div className="mx-auto max-w-6xl px-6 py-16 lg:px-8">
+      <section className="hc-row">
+        <div className="mx-auto max-w-[1208px] px-6 py-16">
           <div className="grid gap-5 md:grid-cols-2">
             {pillars.map((p) => (
               <Link
                 key={p.slug}
                 href={`/solutions/${p.slug}`}
-                className="group rounded-xl border border-border bg-card p-7 hover:border-teal-500/60 transition-colors"
+                className="group rounded-2xl border border-[#EADFD3] bg-white p-7 hover:border-teal-500/60 transition-colors"
               >
                 <div className="flex items-start justify-between gap-4">
                   <p.icon className="h-7 w-7 text-teal-700 dark:text-teal-400" aria-hidden />
-                  <ArrowRight className="h-5 w-5 text-muted-foreground group-hover:translate-x-0.5 group-hover:text-foreground transition-all" aria-hidden />
+                  <ArrowRight className="h-5 w-5 text-[#55536E] group-hover:translate-x-0.5 group-hover:text-foreground transition-all" aria-hidden />
                 </div>
                 <h2 className="mt-4 text-lg font-medium text-foreground">{p.title}</h2>
-                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{p.positioning}</p>
+                <p className="mt-2 text-sm text-[#55536E] leading-relaxed">{p.positioning}</p>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {p.services.slice(0, 3).map((s) => (
-                    <li key={s} className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground">
+                    <li key={s} className="rounded-full border border-border px-3 py-1 text-xs text-[#55536E]">
                       {s}
                     </li>
                   ))}
@@ -70,11 +70,11 @@ export default function SolutionsIndex() {
         </div>
       </section>
 
-      <section className="border-b border-border bg-muted/30">
-        <div className="mx-auto max-w-6xl px-6 py-16 lg:px-8">
+      <section className="hc-row hc-tint">
+        <div className="mx-auto max-w-[1208px] px-6 py-16">
           <Eyebrow>How engagements work</Eyebrow>
-          <h2 className="mt-4 text-2xl font-semibold tracking-tight">Start at the point that matches your evidence</h2>
-          <p className="mt-3 max-w-2xl text-muted-foreground">
+          <h2 className="mt-4 text-2xl font-bold tracking-tight">Start at the point that matches your evidence</h2>
+          <p className="mt-3 max-w-2xl text-[#55536E]">
             Work can begin with a readiness decision, a focused prototype or an implementation problem. Scope is tied
             to the workflow question your team needs to answer next.
           </p>
