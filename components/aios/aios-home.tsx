@@ -419,6 +419,39 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Second explainer: app versus employee */}
+        <section className={`${WRAP} flex flex-wrap-reverse items-center gap-x-16 gap-y-10 pt-24`}>
+          <div className="mx-auto w-full max-w-[320px] flex-none overflow-hidden rounded-[32px] border-4 border-[#1D1B3A] bg-[#1D1B3A] shadow-2xl shadow-[#1D1B3A]/20">
+            <video
+              controls
+              playsInline
+              preload="none"
+              poster="/videos/app-or-employee-poster.jpg"
+              className="block aspect-[9/16] w-full"
+              aria-label="Explainer video: an AI app or an AI employee"
+              onPlay={() => trackEvent("video_play", { video: "app_or_employee" })}
+            >
+              <source src="/videos/app-or-employee.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-5">
+            <div className={`${EYEBROW} text-[#B93A1E]`}>Watch it in 40 seconds</div>
+            <h2 className={H2}>An AI app, or an AI employee?</h2>
+            <p className="text-[19px] text-[#55536E]">
+              An app works when you sit down and use it. An employee has one job and is already on shift. Ada
+              explains the difference, and who does the setting up.
+            </p>
+            <Link
+              href="#team"
+              onClick={() => trackEvent("cta_click", { cta: "home_video_team", destination: "#team" })}
+              className="font-semibold text-[#1D1B3A] underline decoration-[#1D1B3A]/30 underline-offset-4 hover:decoration-[#1D1B3A]"
+            >
+              See the jobs you can hand over
+            </Link>
+            <p className="text-sm text-[#55536E]">Ada is an AI-generated presenter. Times shown are examples.</p>
+          </div>
+        </section>
+
         {/* A day on shift: animated example screens */}
         <section id="day" className={`${WRAP} flex scroll-mt-20 flex-col gap-10 pt-24`}>
           <div className="flex max-w-[720px] flex-col gap-3.5">

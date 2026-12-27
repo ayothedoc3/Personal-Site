@@ -343,6 +343,40 @@ export function HealthcareHome() {
           </Reveal>
         </section>
 
+        {/* Explainer video */}
+        <section className={`${SECTION} flex flex-wrap items-center gap-x-16 gap-y-10 pb-20 lg:pb-24`}>
+          <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-5">
+            <Eyebrow>Watch it in 43 seconds</Eyebrow>
+            <h2 className={H2}>Where AI helps in a clinic, and where it stays out.</h2>
+            <p className="text-[19px] leading-relaxed text-[#55536E]">
+              Ada, our AI presenter, covers the paperwork AI can draft, the decisions that stay with clinicians,
+              why identifiers come out first, and the three things to write down before a pilot.
+            </p>
+            <Link
+              href="/healthcare-ai-pilot-readiness"
+              className="inline-flex items-center gap-1.5 font-semibold text-[#B93A1E] underline-offset-4 hover:underline"
+            >
+              See the Pilot Readiness Sprint <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+            <p className="text-sm text-[#55536E]">
+              Ada is an AI-generated presenter. The patient details shown are invented examples. This video is
+              general information, not medical advice.
+            </p>
+          </div>
+          <div className="mx-auto w-full max-w-[320px] flex-none overflow-hidden rounded-[32px] border-4 border-[#1D1B3A] bg-[#1D1B3A] shadow-2xl shadow-[#1D1B3A]/20">
+            <video
+              controls
+              playsInline
+              preload="none"
+              poster="/videos/ai-in-a-clinic-poster.jpg"
+              className="block aspect-[9/16] w-full"
+              aria-label="Explainer video: where AI helps in a clinic and where it stays out"
+            >
+              <source src="/videos/ai-in-a-clinic.mp4" type="video/mp4" />
+            </video>
+          </div>
+        </section>
+
         {/* On-device tool teaser */}
         <section className={`${SECTION} pb-20 lg:pb-24`}>
           <Link
