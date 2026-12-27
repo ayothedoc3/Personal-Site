@@ -30,13 +30,13 @@ export default async function AudiencePage({ params }: { params: Promise<{ slug:
   if (!d) notFound()
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-[#FFFBF5] text-[#1D1B3A]">
       <HealthcareHeader />
 
       <main id="main-content" tabIndex={-1}>
 
-      <section className="border-b border-border">
-        <div className="mx-auto max-w-6xl px-6 py-16 lg:px-8 lg:py-20">
+      <section className="hc-band">
+        <div className="mx-auto max-w-[1208px] px-6 py-16 lg:py-20">
           <Breadcrumbs
             items={[{ label: "Home", href: "/" }, { label: "Who We Help", href: "/who-we-help" }, { label: d.navLabel }]}
           />
@@ -44,19 +44,19 @@ export default async function AudiencePage({ params }: { params: Promise<{ slug:
         </div>
       </section>
 
-      <section className="border-b border-border bg-muted/30">
-        <div className="mx-auto max-w-6xl px-6 py-16 lg:px-8">
-          <h2 className="text-2xl font-semibold tracking-tight">Common problems we hear</h2>
+      <section className="hc-row hc-tint">
+        <div className="mx-auto max-w-[1208px] px-6 py-16">
+          <h2 className="text-2xl font-bold tracking-tight">Common problems we hear</h2>
           <div className="mt-8">
             <CheckList items={d.problems} columns={2} />
           </div>
         </div>
       </section>
 
-      <section className="border-b border-border">
-        <div className="mx-auto max-w-6xl px-6 py-16 lg:px-8">
+      <section className="hc-row">
+        <div className="mx-auto max-w-[1208px] px-6 py-16">
           <Eyebrow>How we help</Eyebrow>
-          <h2 className="mt-4 text-2xl font-semibold tracking-tight">What we focus on</h2>
+          <h2 className="mt-4 text-2xl font-bold tracking-tight">What we focus on</h2>
           <div className="mt-8 flex flex-wrap gap-3">
             {d.focus.map((f) => (
               <span key={f} className="rounded-full border border-border bg-card px-4 py-2 text-sm text-foreground">
@@ -68,19 +68,19 @@ export default async function AudiencePage({ params }: { params: Promise<{ slug:
       </section>
 
       {d.note ? (
-        <section className="border-b border-border">
-          <div className="mx-auto max-w-6xl px-6 py-10 lg:px-8">
-            <div className="rounded-xl border border-border bg-card p-6">
+        <section className="hc-row">
+          <div className="mx-auto max-w-[1208px] px-6 py-10">
+            <div className="rounded-2xl border border-[#EADFD3] bg-white p-6">
               <h3 className="font-medium text-foreground">What we do and do not do</h3>
-              <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{d.note}</p>
+              <p className="mt-2 text-sm text-[#55536E] leading-relaxed">{d.note}</p>
             </div>
           </div>
         </section>
       ) : null}
 
-      <section className="border-b border-border bg-muted/30">
-        <div className="mx-auto max-w-6xl px-6 py-16 lg:px-8">
-          <h2 className="text-2xl font-semibold tracking-tight">Relevant solutions</h2>
+      <section className="hc-row hc-tint">
+        <div className="mx-auto max-w-[1208px] px-6 py-16">
+          <h2 className="text-2xl font-bold tracking-tight">Relevant solutions</h2>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {d.relatedSolutions.map((s) => {
               const sol = solutionDetails[s]
@@ -89,7 +89,7 @@ export default async function AudiencePage({ params }: { params: Promise<{ slug:
                 <Link
                   key={s}
                   href={`/solutions/${s}`}
-                  className="group rounded-xl border border-border bg-card p-5 hover:border-teal-500/60 transition-colors"
+                  className="group rounded-2xl border border-[#EADFD3] bg-white p-5 hover:border-teal-500/60 transition-colors"
                 >
                   <h3 className="font-medium text-foreground">{sol.navLabel}</h3>
                   <span className="mt-3 inline-flex items-center gap-1 text-sm text-teal-700 dark:text-teal-400">

@@ -23,13 +23,13 @@ const capabilities = [
 
 export function HealthcareAbout() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-[#FFFBF5] text-[#1D1B3A]">
       <HealthcareHeader />
 
       <main id="main-content" tabIndex={-1}>
 
-      <section className="border-b border-border">
-        <div className="mx-auto max-w-6xl px-6 py-16 lg:px-8 lg:py-20">
+      <section className="hc-band">
+        <div className="mx-auto max-w-[1208px] px-6 py-16 lg:py-20">
           <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "About" }]} />
           <PageHero
             eyebrow="About"
@@ -40,11 +40,11 @@ export function HealthcareAbout() {
       </section>
 
       {/* Founder */}
-      <section className="border-b border-border">
-        <div className="mx-auto max-w-6xl px-6 py-16 lg:px-8">
+      <section className="hc-row">
+        <div className="mx-auto max-w-[1208px] px-6 py-16">
           <div className="grid gap-10 lg:grid-cols-3">
             <div className="lg:col-span-1">
-              <div className="rounded-2xl border border-border bg-card p-7">
+              <div className="rounded-3xl border border-[#EADFD3] bg-white p-7">
                 <img
                   src="/ayo.png"
                   alt="Ayokunle Ademola-John"
@@ -53,7 +53,7 @@ export function HealthcareAbout() {
                   className="h-24 w-24 rounded-full bg-muted object-cover object-top"
                 />
                 <h2 className="mt-4 text-lg font-semibold">Ayokunle Ademola-John</h2>
-                <p className="mt-1 text-sm text-muted-foreground">Founder</p>
+                <p className="mt-1 text-sm text-[#55536E]">Founder</p>
                 <Link
                   href="/ayo"
                   className="mt-5 inline-flex text-sm text-teal-700 dark:text-teal-400 hover:underline"
@@ -68,7 +68,7 @@ export function HealthcareAbout() {
                 Ayokunle Ademola-John is a technical project manager and agentic AI practitioner based in Vilnius.
                 His work combines healthcare workflow context, product thinking and hands-on AI delivery.
               </p>
-              <ul className="mt-6 space-y-2.5 text-sm text-muted-foreground">
+              <ul className="mt-6 space-y-2.5 text-sm text-[#55536E]">
                 <li className="flex items-start gap-3">
                   <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-600" aria-hidden />
                   Built ExerScript, a physical-activity prescription agent using MCP and agent-to-agent orchestration
@@ -92,14 +92,14 @@ export function HealthcareAbout() {
       </section>
 
       {/* How we work */}
-      <section className="border-b border-border bg-muted/30">
-        <div className="mx-auto max-w-6xl px-6 py-16 lg:px-8">
-          <h2 className="text-2xl font-semibold tracking-tight">How we work</h2>
+      <section className="hc-row hc-tint">
+        <div className="mx-auto max-w-[1208px] px-6 py-16">
+          <h2 className="text-2xl font-bold tracking-tight">How we work</h2>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {howWeWork.map((h) => (
-              <div key={h.title} className="rounded-xl border border-border bg-card p-6">
+              <div key={h.title} className="rounded-2xl border border-[#EADFD3] bg-white p-6">
                 <h3 className="font-medium text-foreground">{h.title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{h.body}</p>
+                <p className="mt-2 text-sm text-[#55536E] leading-relaxed">{h.body}</p>
               </div>
             ))}
           </div>
@@ -107,9 +107,9 @@ export function HealthcareAbout() {
       </section>
 
       {/* Capabilities */}
-      <section className="border-b border-border">
-        <div className="mx-auto max-w-6xl px-6 py-16 lg:px-8">
-          <h2 className="text-2xl font-semibold tracking-tight">Where we focus</h2>
+      <section className="hc-row">
+        <div className="mx-auto max-w-[1208px] px-6 py-16">
+          <h2 className="text-2xl font-bold tracking-tight">Where we focus</h2>
           <div className="mt-8 flex flex-wrap gap-3">
             {capabilities.map((c) => (
               <span key={c} className="rounded-full border border-border bg-card px-4 py-2 text-sm text-foreground">

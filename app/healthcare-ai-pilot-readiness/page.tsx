@@ -57,14 +57,14 @@ const serviceJsonLd = {
 
 export default function HealthcareAiPilotReadinessPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-[#FFFBF5] text-[#1D1B3A]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageJsonLd(faqs)) }} />
       <HealthcareHeader />
 
       <main id="main-content" tabIndex={-1}>
-        <section className="border-b border-border">
-          <div className="mx-auto max-w-6xl px-6 py-16 lg:px-8 lg:py-24">
+        <section className="hc-band">
+          <div className="mx-auto max-w-[1208px] px-6 py-16 lg:py-24">
             <Breadcrumbs
               items={[
                 { label: "Home", href: "/" },
@@ -77,7 +77,7 @@ export default function HealthcareAiPilotReadinessPage() {
                 <h1 className="mt-5 text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl text-balance">
                   Turn one healthcare AI use case into a decision-ready pilot plan
                 </h1>
-                <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground">
+                <p className="mt-6 max-w-3xl text-lg leading-relaxed text-[#55536E]">
                   The Healthcare AI Pilot Readiness Sprint makes the workflow, data needs, human oversight, risks,
                   evaluation criteria and next delivery decision explicit before your team commits to a larger build.
                 </p>
@@ -96,11 +96,11 @@ export default function HealthcareAiPilotReadinessPage() {
 
               <aside className="rounded-2xl border border-teal-600/40 bg-teal-600/[0.06] p-7">
                 <h2 className="text-xl font-semibold">The decision you leave with</h2>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                <p className="mt-3 text-sm leading-relaxed text-[#55536E]">
                   Proceed, revise or stop, backed by a practical decision pack that shows what the pilot would need,
                   who owns each decision and how success would be evaluated.
                 </p>
-                <p className="mt-5 border-t border-teal-600/20 pt-5 text-xs leading-relaxed text-muted-foreground">
+                <p className="mt-5 border-t border-teal-600/20 pt-5 text-xs leading-relaxed text-[#55536E]">
                   The sprint does not provide medical advice, regulatory approval or a guarantee of clinical,
                   financial or adoption outcomes.
                 </p>
@@ -109,15 +109,15 @@ export default function HealthcareAiPilotReadinessPage() {
           </div>
         </section>
 
-        <section className="border-b border-border bg-muted/30">
-          <div className="mx-auto max-w-6xl px-6 py-20 lg:px-8">
+        <section className="hc-row hc-tint">
+          <div className="mx-auto max-w-[1208px] px-6 py-20">
             <Eyebrow>The complete decision pack</Eyebrow>
-            <h2 className="mt-4 max-w-3xl text-3xl font-semibold tracking-tight">
+            <h2 className="mt-4 max-w-3xl text-3xl font-bold tracking-tight">
               Seven outputs required for a responsible pilot decision
             </h2>
             <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {sprintDeliverables.map((item) => (
-                <li key={item} className="flex items-start gap-3 rounded-xl border border-border bg-card p-5">
+                <li key={item} className="flex items-start gap-3 rounded-2xl border border-[#EADFD3] bg-white p-5">
                   <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-teal-600" aria-hidden />
                   <span className="text-sm leading-relaxed">{item}</span>
                 </li>
@@ -126,11 +126,11 @@ export default function HealthcareAiPilotReadinessPage() {
           </div>
         </section>
 
-        <section className="border-b border-border">
-          <div className="mx-auto max-w-6xl px-6 py-20 lg:px-8">
+        <section className="hc-row">
+          <div className="mx-auto max-w-[1208px] px-6 py-20">
             <div className="text-center">
               <Eyebrow>How it works</Eyebrow>
-              <h2 className="mt-4 text-3xl font-semibold tracking-tight">Define, examine, decide</h2>
+              <h2 className="mt-4 text-3xl font-bold tracking-tight">Define, examine, decide</h2>
             </div>
             <div className="mt-10 grid gap-5 md:grid-cols-3">
               {[
@@ -150,21 +150,21 @@ export default function HealthcareAiPilotReadinessPage() {
                   body: "Receive a prioritised roadmap and acceptance criteria showing whether to prototype, prepare a pilot, revise the scope or stop.",
                 },
               ].map((step) => (
-                <div key={step.n} className="rounded-xl border border-border bg-card p-7">
+                <div key={step.n} className="rounded-2xl border border-[#EADFD3] bg-white p-7">
                   <div className="text-sm font-semibold tracking-wider text-teal-700 dark:text-teal-400">STEP {step.n}</div>
                   <h3 className="mt-3 text-lg font-medium">{step.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{step.body}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-[#55536E]">{step.body}</p>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="border-b border-border bg-muted/30">
+        <section className="hc-row hc-tint">
           <div className="mx-auto grid max-w-6xl gap-6 px-6 py-20 lg:grid-cols-2 lg:px-8">
             <div className="rounded-2xl border border-teal-600/30 bg-card p-8">
               <h2 className="text-2xl font-semibold">A strong fit</h2>
-              <ul className="mt-6 space-y-3 text-sm text-muted-foreground">
+              <ul className="mt-6 space-y-3 text-sm text-[#55536E]">
                 {[
                   "One AI use case has been identified",
                   "A workflow owner can participate",
@@ -178,13 +178,13 @@ export default function HealthcareAiPilotReadinessPage() {
                 ))}
               </ul>
             </div>
-            <div className="rounded-2xl border border-border bg-card p-8">
+            <div className="rounded-3xl border border-[#EADFD3] bg-white p-8">
               <h2 className="text-2xl font-semibold">The scope-completion commitment</h2>
-              <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+              <p className="mt-5 text-sm leading-relaxed text-[#55536E]">
                 The agreed outputs and delivery prerequisites are documented before kickoff. If an agreed deliverable
                 is incomplete against that written scope, it is revised at no additional professional fee.
               </p>
-              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+              <p className="mt-4 text-sm leading-relaxed text-[#55536E]">
                 This commitment covers the deliverables Ayothedoc controls. It does not promise regulatory approval,
                 clinical performance, adoption, revenue, savings or another party&apos;s decision.
               </p>
@@ -192,11 +192,11 @@ export default function HealthcareAiPilotReadinessPage() {
           </div>
         </section>
 
-        <section className="border-b border-border">
+        <section className="hc-row">
           <div className="mx-auto max-w-3xl px-6 py-20 lg:px-8">
             <Eyebrow>Apply for the sprint</Eyebrow>
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight">Tell us the one decision your team needs to make</h2>
-            <p className="mt-4 text-muted-foreground leading-relaxed">
+            <h2 className="mt-4 text-3xl font-bold tracking-tight">Tell us the one decision your team needs to make</h2>
+            <p className="mt-4 text-[#55536E] leading-relaxed">
               Applications are reviewed for fit. Do not include patient-identifiable data, credentials or other
               sensitive personal information.
             </p>
@@ -211,9 +211,9 @@ export default function HealthcareAiPilotReadinessPage() {
             <Eyebrow>Questions</Eyebrow>
             <div className="mt-8 space-y-4">
               {faqs.map((item) => (
-                <details key={item.question} className="rounded-xl border border-border bg-card p-6">
+                <details key={item.question} className="rounded-2xl border border-[#EADFD3] bg-white p-6">
                   <summary className="cursor-pointer font-medium">{item.question}</summary>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.answer}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-[#55536E]">{item.answer}</p>
                 </details>
               ))}
             </div>

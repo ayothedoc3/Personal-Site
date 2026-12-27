@@ -157,6 +157,38 @@ export function HealthcareHome() {
           </div>
         </section>
 
+        {/* Founder, shown early beside his credentials */}
+        <section className={`${SECTION} -mt-8 relative`}>
+          <div className={`${CARD} flex flex-wrap items-center gap-x-6 gap-y-4 px-6 py-5 shadow-xl shadow-[#1D1B3A]/5 sm:px-8`}>
+            <img
+              src="/ayo.png"
+              alt="Ayokunle Ademola-John"
+              width={72}
+              height={72}
+              className="h-[72px] w-[72px] flex-none rounded-full bg-[#FFE1D2] object-cover object-top"
+            />
+            <div className="min-w-0 flex-[1_1_260px]">
+              <div className="text-lg font-bold leading-tight">Ayokunle Ademola-John</div>
+              <div className="mt-0.5 text-[15px] text-[#55536E]">
+                Founder. A medical doctor and agentic AI practitioner, based in Vilnius.
+              </div>
+            </div>
+            <ul className="flex flex-wrap gap-2">
+              {["MD, 2018", "MPH, 2026", "Agentic AI delivery"].map((c) => (
+                <li key={c} className="rounded-full bg-[#F3EEFF] px-3.5 py-1.5 text-sm font-semibold">
+                  {c}
+                </li>
+              ))}
+            </ul>
+            <Link
+              href="/about"
+              className="inline-flex items-center gap-1.5 font-semibold text-[#B93A1E] underline-offset-4 hover:underline"
+            >
+              About <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+          </div>
+        </section>
+
         {/* Audiences */}
         <section className={`${SECTION} py-20 lg:py-24`}>
           <h2 className={`${H2} max-w-3xl`}>Built for teams putting AI into healthcare products and operations</h2>

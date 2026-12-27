@@ -60,7 +60,7 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
   }
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-[#FFFBF5] text-[#1D1B3A]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <HealthcareHeader />
 
@@ -84,7 +84,7 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
           />
           <div className="mt-10 space-y-5">
             {a.body.map((p, i) => (
-              <p key={i} className="text-base text-muted-foreground leading-relaxed">
+              <p key={i} className="text-base text-[#55536E] leading-relaxed">
                 {p}
               </p>
             ))}

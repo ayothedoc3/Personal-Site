@@ -32,13 +32,13 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
   if (!d) notFound()
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-[#FFFBF5] text-[#1D1B3A]">
       <HealthcareHeader />
 
       <main id="main-content" tabIndex={-1}>
 
-      <section className="border-b border-border">
-        <div className="mx-auto max-w-6xl px-6 py-16 lg:px-8 lg:py-20">
+      <section className="hc-band">
+        <div className="mx-auto max-w-[1208px] px-6 py-16 lg:py-20">
           <Breadcrumbs
             items={[
               { label: "Home", href: "/" },
@@ -59,7 +59,7 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
             >
               <span>
                 <span className="block text-sm font-medium text-foreground">{d.demo.label}</span>
-                <span className="mt-1 block text-sm text-muted-foreground leading-relaxed">{d.demo.blurb}</span>
+                <span className="mt-1 block text-sm text-[#55536E] leading-relaxed">{d.demo.blurb}</span>
               </span>
               <span className="text-teal-700 dark:text-teal-400 group-hover:translate-x-0.5 transition-transform" aria-hidden>
                 &rarr;
@@ -70,9 +70,9 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
       </section>
 
       {/* Problems */}
-      <section className="border-b border-border bg-muted/30">
-        <div className="mx-auto max-w-6xl px-6 py-16 lg:px-8">
-          <h2 className="text-2xl font-semibold tracking-tight">Problems we address</h2>
+      <section className="hc-row hc-tint">
+        <div className="mx-auto max-w-[1208px] px-6 py-16">
+          <h2 className="text-2xl font-bold tracking-tight">Problems we address</h2>
           <div className="mt-8">
             <CheckList items={d.problems} columns={2} />
           </div>
@@ -80,10 +80,10 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
       </section>
 
       {/* Services */}
-      <section className="border-b border-border">
-        <div className="mx-auto max-w-6xl px-6 py-16 lg:px-8">
+      <section className="hc-row">
+        <div className="mx-auto max-w-[1208px] px-6 py-16">
           <Eyebrow>What we do</Eyebrow>
-          <h2 className="mt-4 text-2xl font-semibold tracking-tight">Services</h2>
+          <h2 className="mt-4 text-2xl font-bold tracking-tight">Services</h2>
           <div className="mt-8">
             <CheckList items={d.services} columns={2} />
           </div>
@@ -92,9 +92,9 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
 
       {/* Process / audience */}
       {d.process ? (
-        <section className="border-b border-border bg-muted/30">
-          <div className="mx-auto max-w-6xl px-6 py-16 lg:px-8">
-            <h2 className="text-2xl font-semibold tracking-tight">{d.process.heading}</h2>
+        <section className="hc-row hc-tint">
+          <div className="mx-auto max-w-[1208px] px-6 py-16">
+            <h2 className="text-2xl font-bold tracking-tight">{d.process.heading}</h2>
             <div className="mt-8 flex flex-wrap gap-3">
               {d.process.items.map((it) => (
                 <span key={it} className="rounded-full border border-border bg-card px-4 py-2 text-sm text-foreground">
@@ -107,9 +107,9 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
       ) : null}
 
       {d.audience ? (
-        <section className="border-b border-border bg-muted/30">
-          <div className="mx-auto max-w-6xl px-6 py-16 lg:px-8">
-            <h2 className="text-2xl font-semibold tracking-tight">Who this is for</h2>
+        <section className="hc-row hc-tint">
+          <div className="mx-auto max-w-[1208px] px-6 py-16">
+            <h2 className="text-2xl font-bold tracking-tight">Who this is for</h2>
             <div className="mt-8 flex flex-wrap gap-3">
               {d.audience.map((it) => (
                 <span key={it} className="rounded-full border border-border bg-card px-4 py-2 text-sm text-foreground">
@@ -123,22 +123,22 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
 
       {/* Responsible use + boundaries */}
       {(d.responsibleUse || d.boundaries) ? (
-        <section className="border-b border-border">
-          <div className="mx-auto max-w-6xl px-6 py-16 lg:px-8 space-y-4">
+        <section className="hc-row">
+          <div className="mx-auto max-w-[1208px] px-6 py-16 space-y-4">
             {d.responsibleUse ? (
-              <div className="rounded-xl border border-border bg-card p-6">
+              <div className="rounded-2xl border border-[#EADFD3] bg-white p-6">
                 <h3 className="font-medium text-foreground">Responsible use</h3>
-                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{d.responsibleUse}</p>
+                <p className="mt-2 text-sm text-[#55536E] leading-relaxed">{d.responsibleUse}</p>
               </div>
             ) : null}
             {d.boundaries ? (
-              <div className="rounded-xl border border-border bg-card p-6">
+              <div className="rounded-2xl border border-[#EADFD3] bg-white p-6">
                 <h3 className="font-medium text-foreground">Scope of this service</h3>
-                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{d.boundaries}</p>
+                <p className="mt-2 text-sm text-[#55536E] leading-relaxed">{d.boundaries}</p>
               </div>
             ) : null}
             {d.aiosNote ? (
-              <p className="text-sm text-muted-foreground">
+              <p className="text-sm text-[#55536E]">
                 For non-healthcare business automation, visit{" "}
                 <a href="https://aios.ayothedoc.com" className="text-teal-700 dark:text-teal-400 hover:underline">
                   AIOS by Ayothedoc
@@ -156,7 +156,7 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
         href={slug === "healthcare-ai-consulting" ? "/healthcare-ai-pilot-readiness" : "/contact"}
       />
 
-      <div className="mx-auto max-w-6xl px-6 pb-16 lg:px-8">
+      <div className="mx-auto max-w-[1208px] px-6 pb-16">
         <Link href="/solutions" className="text-sm text-teal-700 dark:text-teal-400 hover:underline">
           &larr; All solutions
         </Link>

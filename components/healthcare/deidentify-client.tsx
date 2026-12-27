@@ -157,7 +157,7 @@ export function DeidentifyClient() {
             <Cpu className="h-4 w-4" aria-hidden /> Enable AI name detection
           </button>
         ) : modelStatus === "loading" ? (
-          <span className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm text-muted-foreground">
+          <span className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm text-[#55536E]">
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> Loading AI model…
           </span>
         ) : modelStatus === "ready" ? (
@@ -168,35 +168,35 @@ export function DeidentifyClient() {
           <button
             type="button"
             onClick={loadModel}
-            className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm text-muted-foreground hover:bg-muted transition-colors"
+            className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm text-[#55536E] hover:bg-muted transition-colors"
           >
             <Cpu className="h-4 w-4" aria-hidden /> AI model unavailable, retry
           </button>
         )}
 
         {modelStatus === "idle" ? (
-          <span className="text-xs text-muted-foreground">Optional, downloads a one-time model and runs locally.</span>
+          <span className="text-xs text-[#55536E]">Optional, downloads a one-time model and runs locally.</span>
         ) : null}
         {loadError ? <span data-testid="model-error" className="sr-only">{loadError}</span> : null}
       </div>
 
       <div className="grid gap-5 lg:grid-cols-2">
         {/* Input */}
-        <div className="rounded-2xl border border-border bg-card p-5">
+        <div className="rounded-3xl border border-[#EADFD3] bg-white p-5">
           <div className="mb-3 flex items-center justify-between">
             <h2 className="text-sm font-semibold text-foreground">Clinical text</h2>
             <div className="flex gap-2">
               <button
                 type="button"
                 onClick={() => setText(SAMPLE_NOTE)}
-                className="inline-flex items-center gap-1.5 rounded-md border border-border px-2.5 py-1.5 text-xs text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-md border border-border px-2.5 py-1.5 text-xs text-[#55536E] hover:text-foreground hover:bg-muted transition-colors"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden /> Sample
               </button>
               <button
                 type="button"
                 onClick={() => setText("")}
-                className="rounded-md border border-border px-2.5 py-1.5 text-xs text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+                className="rounded-md border border-border px-2.5 py-1.5 text-xs text-[#55536E] hover:text-foreground hover:bg-muted transition-colors"
               >
                 Clear
               </button>
@@ -210,17 +210,17 @@ export function DeidentifyClient() {
             className="h-80 w-full resize-y rounded-lg border border-border bg-background p-3.5 font-mono text-sm text-foreground focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500"
             placeholder="Paste clinical text here (use synthetic data only)…"
           />
-          <p className="mt-2 text-xs text-muted-foreground">Use synthetic data only. This is a demonstration.</p>
+          <p className="mt-2 text-xs text-[#55536E]">Use synthetic data only. This is a demonstration.</p>
         </div>
 
         {/* Output */}
-        <div className="rounded-2xl border border-border bg-card p-5">
+        <div className="rounded-3xl border border-[#EADFD3] bg-white p-5">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-sm font-semibold text-foreground">De-identified output</h2>
             <button
               type="button"
               onClick={copy}
-              className="inline-flex items-center gap-1.5 rounded-md border border-border px-2.5 py-1.5 text-xs text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-md border border-border px-2.5 py-1.5 text-xs text-[#55536E] hover:text-foreground hover:bg-muted transition-colors"
             >
               {copied ? <Check className="h-3.5 w-3.5 text-teal-600" aria-hidden /> : <Copy className="h-3.5 w-3.5" aria-hidden />}
               {copied ? "Copied" : "Copy"}
@@ -237,7 +237,7 @@ export function DeidentifyClient() {
                 title={m.hint}
                 onClick={() => setMethod(m.key)}
                 className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
-                  method === m.key ? "bg-teal-600 text-white" : "text-muted-foreground hover:text-foreground"
+                  method === m.key ? "bg-teal-600 text-white" : "text-[#55536E] hover:text-foreground"
                 }`}
               >
                 {m.label}
@@ -261,14 +261,14 @@ export function DeidentifyClient() {
         </span>
         <div className="flex flex-wrap gap-2">
           {Object.keys(counts).length === 0 ? (
-            <span className="text-sm text-muted-foreground">No PHI detected</span>
+            <span className="text-sm text-[#55536E]">No PHI detected</span>
           ) : (
             Object.entries(counts).map(([label, n]) => (
               <span
                 key={label}
                 className="inline-flex items-center gap-1 rounded-full border border-teal-600/30 bg-teal-600/10 px-2.5 py-0.5 text-xs font-medium text-teal-700 dark:text-teal-400"
               >
-                {label} <span className="text-muted-foreground">{n}</span>
+                {label} <span className="text-[#55536E]">{n}</span>
               </span>
             ))
           )}

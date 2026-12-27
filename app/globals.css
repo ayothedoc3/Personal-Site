@@ -324,3 +324,14 @@ body[data-site] {
   /* Dark text that sat on lime buttons now sits on coral, so it turns white. */
   --color-gray-900: #ffffff;
 }
+
+/* Healthcare inner pages: gradient title band under the sticky header, and
+   softly tinted rows in place of ruled dividers. */
+.hc-band {
+  margin-top: -69px;
+  padding-top: 69px;
+  background: linear-gradient(120deg, #ffe9dc, #fff1d6 38%, #efe6ff 72%, #ddebff);
+}
+.hc-tint {
+  background: #f3eeff;
+}

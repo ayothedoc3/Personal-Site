@@ -31,7 +31,7 @@ const stages = ["Exploring", "Defined use case", "Prototype", "Pilot planning", 
 
 const labelCls = "block text-sm font-medium text-foreground"
 const fieldCls =
-  "mt-1.5 w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500"
+  "mt-1.5 w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-[#55536E] focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500"
 
 export function HealthcareContactForm({ defaultProjectType = "" }: { defaultProjectType?: string }) {
   const router = useRouter()
@@ -115,7 +115,7 @@ export function HealthcareContactForm({ defaultProjectType = "" }: { defaultProj
         className="rounded-2xl border border-teal-600/40 bg-teal-600/[0.06] p-8 text-center"
       >
         <h2 className="text-lg font-semibold text-foreground">Thank you, your enquiry has been sent</h2>
-        <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground leading-relaxed">
+        <p className="mx-auto mt-2 max-w-md text-sm text-[#55536E] leading-relaxed">
           We will review it and respond with the most useful next step for your healthcare AI project.
         </p>
       </div>
@@ -163,7 +163,7 @@ export function HealthcareContactForm({ defaultProjectType = "" }: { defaultProj
         </div>
       </div>
 
-      <label className="flex items-start gap-3 rounded-xl border border-border bg-muted/30 p-4 text-sm text-muted-foreground">
+      <label className="flex items-start gap-3 rounded-xl border border-border bg-muted/30 p-4 text-sm text-[#55536E]">
         <input
           type="checkbox"
           name="dataAcknowledged"

@@ -26,7 +26,7 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
   return (
     <div className="border-t border-border py-5">
       <dt className="text-sm font-semibold text-foreground">{label}</dt>
-      <dd className="mt-1.5 text-sm text-muted-foreground leading-relaxed">{children}</dd>
+      <dd className="mt-1.5 text-sm text-[#55536E] leading-relaxed">{children}</dd>
     </div>
   )
 }
@@ -37,19 +37,19 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   if (!c) notFound()
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-[#FFFBF5] text-[#1D1B3A]">
       <HealthcareHeader />
 
       <main id="main-content" tabIndex={-1}>
 
-      <section className="border-b border-border">
+      <section className="hc-band">
         <div className="mx-auto max-w-3xl px-6 py-16 lg:px-8 lg:py-20">
           <Breadcrumbs
             items={[{ label: "Home", href: "/" }, { label: "Case Studies", href: "/case-studies" }, { label: c.name }]}
           />
           <StatusLabel>{c.status}</StatusLabel>
           <h1 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">{c.name}</h1>
-          <p className="mt-4 text-lg text-muted-foreground leading-relaxed">{c.summary}</p>
+          <p className="mt-4 text-lg text-[#55536E] leading-relaxed">{c.summary}</p>
 
           <dl className="mt-10">
             <Field label="Problem">{c.problem}</Field>
